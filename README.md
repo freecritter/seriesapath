@@ -2,16 +2,16 @@
 
 *Public repo root (`enterprise-trust`) for GitHub Pages. Self-contained; no internal process/research/notes.*
 
-- **Title:** Enterprise Trust
-- **Tagline:** Working notes on taking verifiable AI into the enterprise
-- **Byline:** [Your Name] — Enterprise Trust
-- **Domain:** `enterprisetrust.xyz` (`CNAME`)
+- **Title:** Seed → Series A (working title)
+- **Tagline:** Outside-in paths from seed to Series A
+- **Byline:** Chris Ritter
+- **Domain:** `seed2seriesa.xyz` (`CNAME`; registration/DNS pending)
 - **Repo:** `enterprise-trust`
 - **Stack:** Astro static site + vanilla CSS; GitHub Actions → GitHub Pages; no analytics.
-- **Pages (5):** Home, Trust Pack, ICP & Pilot Kit, Battlecards & Proof Pack, About.
+- **Pages (5):** Home, Seed → Series A, Trust Pack, Battlecards, About.
 - **Agent layer:** `/llms.txt`, `/llms-full.txt`, `/raw/...md`, `sitemap.xml`, `robots.txt`.
-- **Favicon/mark:** `ET` monogram, rounded charcoal square, off-white letters, rust accent.
-- **Style:** neutral enterprise; warm off-white, charcoal, muted rust; serif headings + clean sans; no Maple branding/logo/leaf cues.
+- **Favicon/mark:** simple text mark, no Maple logo.
+- **Style:** Maple public brand palette (`maple.ai/brand`), no Maple logo/wordmark; neutral enterprise layout.
 - **Content-first:** build content v2 in `application/`, then final site. Minimal shell only early.
 - **Downloads:** raw Markdown; print-friendly CSS; no DOCX/slides/PDF unless requested.
 - **Licence:** none now; all rights reserved. Short content-use note in README (shared for review/evaluation; not for republication).

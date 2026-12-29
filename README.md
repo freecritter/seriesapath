@@ -9,7 +9,7 @@
 - **Repo:** `seriesapath`
 - **Stack:** Astro static site + vanilla CSS; GitHub Actions → GitHub Pages; no analytics.
 - **Pages (5):** Seed → Series A (home), Trust Pack, Battlecards, Notes and Sources, About.
-- **Agent layer:** `/llms.txt`, `/llms-full.txt`, `/raw/...md`, `sitemap.xml`, `robots.txt`.
+- **Indexing:** `noindex, nofollow, noarchive` on pages and `robots.txt` disallow by default; no sitemap or `/llms-full.txt` unless explicitly made shareable.
 - **Favicon/mark:** simple text mark, no Maple logo.
 - **Style:** Maple public brand palette (`maple.ai/brand`), no Maple logo/wordmark; neutral enterprise layout.
 - **Content-first:** build content v2 in `application/`, then final site. Minimal shell only early.

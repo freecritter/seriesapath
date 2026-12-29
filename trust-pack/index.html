@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="description" content="Public-source enterprise trust snapshot, questionnaire and readiness stages for Maple." />
+  <meta name="theme-color" content="#f7f7f9" />
+  <title>Enterprise Trust Pack — Seed → Series A</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body class="page-trust">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-flag">Unlisted, noindex working brief · happy to take offline anytime</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/" aria-label="Seed to Series A home">Seed <span aria-hidden="true">→</span> Series A</a>
+      <nav aria-label="Primary navigation"><a href="/">Seed → Series A</a><a href="/trust-pack/" aria-current="page">Trust Pack</a><a href="/battlecards/">Battlecards</a><a href="/notes-and-sources/">Notes &amp; Sources</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="page">
+    <h1 id="enterprise-trust-pack">Enterprise Trust Pack</h1>
+<p><em>Appendix to <a href="/">Seed → Series A</a>. Public-source snapshot: 29 December 2026.</em></p>
+<p><strong>Not legal or audit advice.</strong> Every statement about Maple below is assembled from Maple's public website, docs, public repositories and cited third-party sources — no internal Maple information was used. Where public evidence conflicts or runs out, the conflict or gap is named and flagged for confirmation.</p>
+<h2 id="how-to-read">How to read</h2>
+<p>This is a <strong>public-source enterprise trust snapshot of Maple Privacy Labs</strong>, written for a buyer-side security review (CISO, GC, security reviewer) at a prospective design partner. It answers one question: <em>if we put Maple through an enterprise security review today, what can it prove, what remains open, and what would it take to close?</em></p>
+<p><strong>What this is — and is not.</strong> It is what an external reviewer can piece together from public sources, the shape of requirements a CISO or GC at a prospective enterprise design partner will likely test, and the gaps that need remediating. It is <strong>not</strong> an official Maple document, a completed questionnaire response, or legal/audit advice. Where a fix needs a Maple decision — a technical control, a legal position, a product commitment — this pack states the requirement and the acceptance bar; the answer belongs to Maple's CEO, CTO, Legal or engineering owners. The candidate's job would be to absorb legal, vendor, evidence and documentation work, batch engineering validation behind live buyer requirements and keep owners and deadlines clear; it is not to design Maple's architecture or create a standing compliance ticket queue. Answers are drafts from public evidence; anything marked <code>Needs internal confirmation</code> or <code>[validate with Maple]</code> must be confirmed with Maple before it goes to a buyer.</p>
+<h3 id="status-legend-used-throughout">Status legend (used throughout)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Available</code></td>
+<td>Public evidence answers the question today</td>
+</tr>
+<tr>
+<td><code>Partial</code></td>
+<td>Partly answered, scoped, or evidenced only in part</td>
+</tr>
+<tr>
+<td><code>Gap</code> (public evidence gap)</td>
+<td>Not answered on the public surfaces inspected; internal control status and buyer materiality remain unverified. This is not an audit finding or an automatic purchase blocker.</td>
+</tr>
+<tr>
+<td><code>Needs internal confirmation</code></td>
+<td>Public evidence is silent; only Maple can answer</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="evidence-labels">Evidence labels</h3>
+<p><code>[C]</code> confirmed from a public source · <code>[C*]</code> confirmed with a correction/refinement · <code>[N]</code> not verified · <code>[X]</code> contradicted · <code>[inference]</code> analysis from public facts · <code>[assumption]</code> · <code>[validate with Maple]</code> needs confirmation with Maple.</p>
+<p>Public-source claims carry <code>[C]</code> unless otherwise labelled. Nothing labelled <code>[N]</code>, <code>[X]</code>, <code>[assumption]</code> or <code>[validate with Maple]</code> is presented as confirmed. Where a claim rests on a search snippet only (the source page blocked automated retrieval), it says so; re-verify before quoting.</p>
+<h3 id="contents">Contents</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>§</th>
+<th>Section</th>
+<th>What it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#summary">Summary</a></td>
+<td>What Maple proves today, top 5 gaps, one-line verdict</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#snapshot">Trust Snapshot</a></td>
+<td>Capability rows with status, evidence, impact and next step</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#questionnaire">Security questionnaire dry run</a></td>
+<td>12 domains, 50 questions with status, evidence and validation flag</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#zdr">ZDR and data-flow truth table</a></td>
+<td>Eight routes + the ZDR contradiction broken down</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#roadmap">Remediation roadmap — readiness stages</a></td>
+<td>Sequencing plus effort/cost benchmarks (assumptions)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#appendix-a">Appendix A — Enterprise controls requirements</a></td>
+<td>15 buyer-side controls with acceptance criteria and priority</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#appendix-b">Appendix B — Customer-facing Security &amp; Trust Overview</a></td>
+<td>Plain-language FAQ, 5-step verification, proposed Design/CX hand-off</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#sources">Sources and assumptions</a></td>
+<td>Public sources, validation items, method</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><strong>Demand gate:</strong> this is a buyer-question inventory, not a control rating or a requirement to complete all 15 controls before any pilot. Public silence can mean non-disclosure rather than absence. Requirements and acceptance criteria become priorities only after Maple confirms the design partner’s data, workflow, policy and procurement needs.</p>
+<p><a id="summary"></a></p>
+<h2 id="1-summary-what-maple-can-prove-today-where-the-gaps-are">1. Summary — what Maple can prove today, where the gaps are</h2>
+<p>Maple's public evidence is strongest exactly where enterprise buyers are most sceptical of AI vendors: <strong>confidential inference and verifiability</strong>. Chats are encrypted on-device and decrypted only inside attested enclaves — Maple's AWS Nitro enclave and the model's own attested enclave, verified by Maple's enclave; no training on chats <code>[C]</code>. Builds are reproducible Nix builds with a signed production PCR history, the client verifies nonce, AWS root cert, P-384 signature and PCR0, and the proof page now walks through <strong>five</strong> verification steps including a Sigstore release statement checked in the browser <code>[C]</code>. Transport uses a hybrid post-quantum key exchange (X25519MLKEM768) bound to the Nitro attestation with per-request ChaCha20-Poly1305, and Transport V1 is retired <code>[C]</code>. Code is public, the status page is public, and users can revoke sessions.</p>
+<p><strong>Why this matters for the raise.</strong> The gaps below are the same items a Series A lead's diligence and IC will probe. Closing Trust foundation and Enterprise controls is financing proof, not only product work. This pack is the evidence instrument for both buyer reviews and the raise.</p>
+<p><strong>Public critique to name (29 December 2026).</strong> A third-party audit note by johnbwick, summarised at <code>hanshan.io/learn/maple-tee-audit</code>, argues that Maple can rebuild an account's chat key because every wrapping input is server-stored (KMS master key plus a stored password hash or provider account number); that OAuth accounts add a provider-compelled path; and that the recovery code does not remove the operator path. The critique says it is not a break-in and not a claim that Maple has read anyone's chats. Its existence is public <code>[C]</code>; its technical claims are <code>[N]</code> pending a Maple response. It belongs in the threat-model/claim-scope conversation <code>[validate with Maple]</code>.</p>
+<p><strong>Wedge → control translation.</strong> The proof wedge strengthens enterprise value only when mapped to buyer controls: attestation → logical-access and scope evidence; reproducible builds/Sigstore → change-management/supply-chain evidence; Maple Work → endpoint/agent governance and permission defaults; pooled seats → commercial packaging (annual invoicing/PO/MSA, 100-seat Team cap). Without these controls it remains a technical differentiator rather than an enterprise purchase.</p>
+<p><strong>Top 5 gaps</strong> (each covered in the section noted):</p>
+<ol>
+<li><strong>Assurance gaps</strong> — no SOC 2 report, no BAA, no independent penetration test or cryptographic/TEE audit, no trust centre. The proof page still says: <em>"Not yet. Maple is working toward a SOC 2 audit."</em> (§3.9, §3.12, §5, Appendix A)</li>
+<li><strong>Identity and governance gaps</strong> — no MFA/passkeys, no SAML/OIDC SSO or SCIM, one flat Team Administrator role, no org-level audit log or SIEM export, no org feature controls. (§3.1, §3.3, Appendix A)</li>
+<li><strong>ZDR contradiction</strong> — the Teams page says the Proxy API provides zero data retention, System One docs say inputs are "never stored", the Privacy Notice records API metadata logs and describes a memory feature that is not shipped, and TechCrunch places "its own version of zero data retention" in a 2027 enterprise pilot. (§4, §3.6)</li>
+<li><strong>Contract and privacy baseline gaps</strong> — no public DPA/SCCs, no subprocessor register, no incident-response plan or breach-notification SLA, no <code>security.txt</code>/CVD policy, no availability SLA or DR statement. (§3.4, §3.5, §3.7, §3.8)</li>
+<li><strong>Scope-of-promise gaps</strong> — Maple Work stores local history in plain SQLite with plaintext attachments, and web search (Kagi v1, Exa v2), connected apps/MCP, and external agents sit outside the enclave promise; there are no org controls or "HIPAA mode". (§3.2, §3.5, §3.6, §3.12)</li>
+</ol>
+<p><strong>Critical landmark:</strong> paid design partners and actual contracts are the proof, especially if enterprise is a significant part of the path. A no-client-data design-partner review can consume this pack before SOC 2 is complete.</p>
+<p><strong>What a CISO will expect to see first (sequence assumption — how each is met is Maple's decision):</strong> one signed-off per-route retention position across the four public statements → DPA/SCCs, subprocessor list, <code>security.txt</code> and breach SLA → an audit path (SOC 2) and penetration test → MFA, admin roles and SSO/SCIM.</p>
+<p><strong>Buyer-side hypothesis from public evidence:</strong> strong confidential-inference primitives and unusually verifiable builds for a company at this stage; the enterprise trust programme is early — no SOC 2, BAA, identity controls or audit logs, an unresolved ZDR contradiction in public wording, and off-enclave routes that must be scoped. A credible design partner; not yet a procurement-ready vendor.</p>
+<hr />
+<p><a id="snapshot"></a></p>
+<h2 id="2-trust-snapshot">2. Trust Snapshot</h2>
+<p><em>Capability / status / public evidence / enterprise impact / next step.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Capability or control</th>
+<th>Status</th>
+<th>Public evidence</th>
+<th>Enterprise impact</th>
+<th>Next step (gap → move)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Provable today</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Confidential chat and inference path</strong> — chats encrypted on-device; decrypted only inside attested enclaves (Maple's AWS Nitro enclave + the model's own attested enclave, verified by Maple's enclave); no training on chats</td>
+<td><code>Available</code> (scope caveat)</td>
+<td><code>maple.ai/proof</code>; <code>maple.ai/privacy</code>; Maple public repo <code>[C]</code></td>
+<td>Core differentiator for the shipped path; operator-trust/key-management scope is a diligence question (see §2 Key management / Q2.3)</td>
+<td>Keep claim scoped to the enclave path; name off-enclave routes and operator-trust limits in every conversation</td>
+</tr>
+<tr>
+<td><strong>Verifiable builds and attestation</strong> — reproducible Nix builds, signed production PCR history; client verifies nonce, AWS root cert, P-384 signature, PCR0; Sigstore release statement verified in-browser as step 5 of 5 on <code>proof/verify</code> (in-toto, AWS KMS P-384 key, Rekor v2 log, PCR0/1/2 match)</td>
+<td><code>Available</code> (limits: see Attestation scope limits, block B)</td>
+<td><code>maple.ai/proof</code>; <code>maple.ai/proof/verify</code>; repo <code>[C]</code></td>
+<td>Buyer can verify instead of trusting; rare at this stage</td>
+<td>Make SDK Sigstore enforcement the default for enterprise clients (opt-in today) <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>Transport encryption</strong> — hybrid post-quantum X25519MLKEM768 bound to Nitro attestation + per-request ChaCha20-Poly1305; Transport V1 retired Nov 2026</td>
+<td><code>Available</code></td>
+<td><code>maple.ai/proof</code>; blog; <code>maple.ai/changelog</code> 3.4.10 <code>[C]</code></td>
+<td>Clean answer to "encryption in transit"</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>No training on chats; data-minimisation posture</strong> — prompts/responses encrypted on-device; privacy notice bars ad/profiling use of sensitive inputs</td>
+<td><code>Available</code> (contract warranty <code>[validate with Maple]</code>)</td>
+<td><code>maple.ai/proof</code>; <code>maple.ai/privacy</code> §1 <code>[C]</code></td>
+<td>Core promise buyers test first</td>
+<td>Add an explicit no-training warranty to the MSA/DPA <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>Open code, public status, session revocation</strong> — public repos (client/Work MIT; backend AGPL-3.0); status page (90 days no downtime, checked 29 Dec 2026); per-user "Sessions &amp; Devices" revocation; changelog 3.4.14 checks releases with Sigstore first</td>
+<td><code>Available</code></td>
+<td><code>github.com/MaplePrivacyLabs/Maple</code>; <code>maple.ai/status</code>; <code>maple.ai/changelog</code> <code>[C]</code></td>
+<td>Supports self-service diligence</td>
+<td>Keep status scope and claims precise</td>
+</tr>
+<tr>
+<td><strong>B. Partial / scoped</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Attestation scope limits</strong> — users do not directly attest the model enclave (Maple's enclave verifies it); a PCR0 match shows Maple approved the image, not that it was built from the public source (a Nix rebuild ties the two); signed release-statement checks are report-only by default (opt-in fail-closed in SDK); web-check JavaScript is Maple-served; no third-party crypto/TEE audit</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/proof</code>; <code>maple.ai/proof/verify</code>; repo report <code>[C]</code></td>
+<td>Sophisticated reviewers ask "what does this actually prove?"</td>
+<td>Publish threat model + enforcement default; commission independent crypto/TEE audit <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>Key management</strong> — cloud history encrypted as per-user blobs with keys inside the Nitro enclave; seed wrapped to password verifier; optional 32-byte recovery code; server-stored wrapping inputs (KMS master key + stored password hash or provider account number); no BYOK/CMK; KMS policy/rotation not provable from code; public critique (johnbwick) argues operator can rebuild account keys and OAuth adds provider-compelled path</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/proof</code>; repo <code>services/opensecret</code>; recovery-code settings; hanshan.io/learn/maple-tee-audit <code>[C]</code> critique existence; technical claims <code>[N]</code></td>
+<td>Key ownership/rotation questions blocked for regulated buyers; public critique must be answered</td>
+<td>Publish KMS/key-rotation policy + threat-model response; decide user-held-key/BYOK path <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>Maple Work local store &amp; off-enclave routes</strong> — local history in plain SQLite (password mode debug-only), attachments plaintext; web search (Kagi v1, Exa v2), 26–27 MCP apps, external agents outside the enclave promise; T3 Code/ACP tasks run with Full access by default; no org controls</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/work</code>; repo docs <code>[C]</code>; <code>docs/proxy/guides/t3-code</code> (28 Dec)</td>
+<td>Endpoint + scope-of-promise gap for regulated buyers</td>
+<td>Ship local-store encryption (SQLCipher/keychain); publish scope-of-promise table; org kill switches</td>
+</tr>
+<tr>
+<td><strong>ZDR and retention</strong> — four public statements disagree (Teams FAQ vs System One docs vs Privacy Notice vs TechCrunch 2027 pilot); API metadata logs collected; stale memory text</td>
+<td><code>Partial</code> (contradiction)</td>
+<td><code>maple.ai/teams</code>; <code>maple.ai/docs/proxy/system-one</code>; <code>maple.ai/privacy</code>; TechCrunch 24 Nov 2026 <code>[C*]</code></td>
+<td>Blocks security/legal review; see §4</td>
+<td>Reconcile wording; publish per-route retention truth table + DPA/ZDR addendum <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>Subprocessor and vendor governance</strong> — no public subprocessor register or change-notice subscription; privacy notice says contracts restrict processing; Tinfoil public DPA/SOC 2 II/BAA scope; whether Maple holds a BAA is unknown</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/privacy</code> §3; Tinfoil public docs <code>[C]</code></td>
+<td>GDPR Art. 28 / vendor-review gap</td>
+<td>Publish <code>/subprocessors</code> + notice clause; confirm downstream BAAs <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>C. Open gaps</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Audits and assurance</strong> — no SOC 2 report, no BAA, no independent penetration test, no crypto/TEE audit, no trust centre</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/proof</code> ("Not yet. Maple is working toward a SOC 2 audit."); <code>maple.ai/terms</code> <code>[C]</code></td>
+<td>Formal enterprise procurement commonly gates here <code>[inference]</code>; design partners can start earlier with no client data</td>
+<td>Lock auditor + pentest; publish trust centre + redacted pentest summary (§5)</td>
+</tr>
+<tr>
+<td><strong>Identity and governance</strong> — no TOTP/WebAuthn/passkeys; no SAML/OIDC SSO or SCIM; single "Team Administrator" role; no org audit log/SIEM export; no org feature toggles; no org model allowlist</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/teams</code>; <code>maple.ai/terms</code> §5.5; repo code search <code>[C]</code></td>
+<td>CISO sign-off blocker; SSO/SCIM commonly required in &gt;50-seat deals <code>[inference]</code></td>
+<td>MFA/passkeys + admin roles + SSO/SCIM + audit log (P0/P1, Appendix A)</td>
+</tr>
+<tr>
+<td><strong>Incident response and privacy contracts</strong> — no public IR plan, breach SLA, CVD/<code>security.txt</code>; no DPA/SCCs; no DSAR SLA/DPO; no uptime SLA/DR statement; legal-name records still show Mutiny Wallet Inc. in TX/DE mirrors</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/terms</code>; <code>maple.ai/privacy</code>; state records <code>[C*]</code></td>
+<td>Legal/procurement blocker</td>
+<td>IRP + tabletop, 48–72 h breach SLA, <code>security.txt</code>; DPA/SCCs; entity filings (§5)</td>
+</tr>
+<tr>
+<td><strong>Data location and BAA/HIPAA</strong> — configs target AWS <code>us-east-2</code>; EU partner mention; no customer residency pinning; no BAA; no "HIPAA mode"; downstream BAAs unknown</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/terms</code> §5.1; therapy guide; repo configs <code>[C]</code></td>
+<td>Excludes US healthcare and EU-residency buyers today</td>
+<td>Publish region matrix; BAA programme after SOC 2; exclude US healthcare until then</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><a id="questionnaire"></a></p>
+<h2 id="3-security-questionnaire-dry-run-12-domains-50-questions">3. Security questionnaire dry run — 12 domains, 50 questions</h2>
+<p>A buyer-style security questionnaire answered from public evidence only. Each question has a draft answer, a status, the public evidence, and what still needs confirming with Maple. <strong>Statuses are not upgraded to make the picture look better</strong> — a <code>Gap</code> today is a gap.</p>
+<h3 id="30-rollup">3.0 Rollup</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Domain</th>
+<th>Questions</th>
+<th><code>Available</code></th>
+<th><code>Partial</code></th>
+<th><code>Gap</code></th>
+<th><code>Needs internal confirmation</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>Access control</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>Encryption / key management</td>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Logging / agent activity</td>
+<td>5</td>
+<td>0</td>
+<td>2</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>Incident response</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>Vendor / subprocessor management</td>
+<td>4</td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>Retention / ZDR</td>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3.7</td>
+<td>Privacy</td>
+<td>4</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3.8</td>
+<td>Availability</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3.9</td>
+<td>Audits</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3.10</td>
+<td>Personnel</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3.11</td>
+<td>Data location</td>
+<td>4</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3.12</td>
+<td>BAA / HIPAA</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>50</strong></td>
+<td><strong>2</strong></td>
+<td><strong>19</strong></td>
+<td><strong>22</strong></td>
+<td><strong>7</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Note: 3.10 Q10.3 is counted as <code>Gap</code> — security training is absent publicly; code review is only partly evidenced.</em></p>
+<h3 id="31-access-control">3.1 Access control</h3>
+<p><em>What buyers test here: can access be tied to an identity provider, enforced with strong authentication, scoped by role, and governed at the org level?</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>Do you support MFA/TOTP or phishing-resistant passkeys?</td>
+<td>No TOTP, WebAuthn or passkeys found in the UI or code. Login is email/password, Google/Apple/GitHub OAuth, or anonymous ID + password. Recovery codes exist; "Sessions &amp; Devices" revocation shipped in v3.4.12 <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/changelog</code>; repo auth code</td>
+<td>MFA/passkey roadmap; internal workforce IdP/MFA <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>SAML 2.0/OIDC SSO + SCIM provisioning/deprovisioning?</td>
+<td>No SSO, no SCIM <code>[C]</code>. Teams uses manual email invites (7-day expiry); removing a member revokes seat access but their Maple account stays active as Free.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/teams</code>; <code>maple.ai/blog</code> (team setup); repo</td>
+<td>Build-vs-buy; offboarding model <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Granular RBAC / org-wide feature controls?</td>
+<td>Single "Team Administrator" role (seats 2–100; invites; billing); no Auditor or Security Admin roles; no org toggles to disable web search, MCP apps or external agents <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/terms</code> §5.5; <code>maple.ai/work</code></td>
+<td>Planned roles/toggles <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>How is internal operator access to production AWS/IAM/KMS restricted?</td>
+<td>No public proof. Backend README says source cannot prove deployed IAM/KMS policies, SSH/operator access or least privilege; dev sites use Cloudflare Access; CI separates signing secrets <code>[C]</code>.</td>
+<td><code>Needs internal confirmation</code></td>
+<td>repo <code>services/opensecret</code> README; dev docs</td>
+<td>Internal IAM/KMS policy summary <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>Can org admins restrict which models members can use (allowlist), including blocking uncensored/abliterated or PRC-origin models? What is the model licensing/provenance position?</td>
+<td>No org model allowlist found publicly; uncensored/abliterated and PRC-origin models are selectable today; GLM-5.4 is recorded in Maple's open-weights policy (MaaS security-review threshold $1B, down from $10B for GLM-5.3) but not served in pricing <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/docs/proxy/models</code>; <code>maple.ai/open-weights</code>; repo</td>
+<td>Org model allowlist; model-provenance policy; sector answer <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-encryption-key-management">3.2 Encryption / key management</h3>
+<p><em>What buyers test here: is data encrypted in transit and at rest, who holds keys, and what does attestation actually prove?</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>Encryption in transit?</td>
+<td>Transport V3 hybrid post-quantum <code>X25519MLKEM768</code> bound to Nitro attestation, with ChaCha20-Poly1305 per-request AEAD; Cloudflare edge TLS; Transport V1 retired Nov 2026 <code>[C]</code>.</td>
+<td><code>Available</code></td>
+<td><code>maple.ai/proof</code>; post-quantum blog; <code>maple.ai/changelog</code> 3.4.10</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Encryption at rest (cloud + desktop)?</td>
+<td>Cloud chat history encrypted as per-user blobs, keys inside the Nitro enclave <code>[C]</code>. Maple Work desktop stores local history in plain SQLite (password mode debug-only); attachments plaintext even in password mode <code>[C*]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/proof</code>; repo local-store docs</td>
+<td>SQLCipher/DB encryption release timing <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>Who holds decryption keys; rotation/recovery?</td>
+<td>Keys are held inside the Nitro enclave; seed wrapped to stored password hash/provider account number; optional 32-byte recovery code; no BYOK/CMK; KMS policy/rotation not provable from code <code>[C]</code>. Public critique (johnbwick, 29 Dec) argues wrapping inputs are server-stored so the operator can rebuild account keys, recovery code does not remove operator path, and OAuth adds a provider-compelled path; technical claims <code>[N]</code> pending Maple response.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/proof</code>; repo <code>services/opensecret</code>; recovery-code settings; hanshan.io/learn/maple-tee-audit <code>[C]</code> critique existence</td>
+<td>KMS policy + rotation; threat-model/user-held-key response <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>What does attestation prove — and not prove?</td>
+<td>Client verifies nonce, AWS root cert, P-384 signature and PCR0 against signed <code>pcrProdHistory.json</code> (Nix-reproducible); <code>proof/verify</code> now has 5 steps, the fifth verifying a Sigstore in-toto release statement (AWS KMS P-384 key, Rekor v2 transparency log, timestamp) against PCR0/1/2 <code>[C]</code>. Limits: the client does <strong>not</strong> directly attest the model enclave (Maple's enclave verifies it); signed release-statement checks are report-only by default with opt-in fail-closed enforcement in the SDK; web-check JavaScript is Maple-served; a PCR0 match means Maple approved that software, not that it was built from the public source (the documented Nix rebuild ties them together) <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/proof</code>; <code>maple.ai/proof/verify</code>; repo</td>
+<td>Enforcement default for enterprise; threat-model doc <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-logging-agent-activity">3.3 Logging / agent activity</h3>
+<p><em>What buyers test here: can they see what happened in their tenant, export it, and trust that logs do not leak content?</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>Tenant-scoped audit logs / SIEM export?</td>
+<td>No org-level audit log UI/API or SIEM streaming (Splunk/Datadog/S3) <code>[C]</code>. Only per-user 90-day "Sessions &amp; Devices" history (v3.4.12). Status page monitors health, not security events. Per-API-key spend tracking/limits and spend filters shipped Dec 2026 (not an audit log). API keys now have <code>public_id</code>, soft-delete and budget caps <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/changelog</code>; <code>maple.ai/status</code>; repo</td>
+<td>Audit-event catalog, retention, SIEM plan <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>How are infrastructure logs protected from leaking prompts/secrets?</td>
+<td>Enclave streams operational logs via vsock to CloudWatch (<code>us-east-2</code>); Rust AST guard <code>security_invariants.rs</code> blocks <code>trace</code> macros and sensitive identifiers (<code>decrypted_data</code>, <code>session_key</code>, <code>plaintext_seed</code>) <code>[C]</code>. Deployed retention/SIEM alerting is private.</td>
+<td><code>Partial</code></td>
+<td>repo <code>services/opensecret/src/security_invariants.rs</code>; README</td>
+<td>Deployed log retention/alerting <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Are Maple Work tool calls/permission prompts centrally logged?</td>
+<td>Permission decisions and classifier hazard reasons are saved only in local SQLite task transcripts; <code>Auto</code> mode is "judgment, not a sandbox"; no central export <code>[C]</code>. T3 Code/ACP docs (28 Dec) say new ACP tasks run with <strong>Full access</strong> (edit files/run commands without per-action approval; user-account access beyond the project folder).</td>
+<td><code>Gap</code></td>
+<td>repo permissions doc; <code>maple.ai/work</code>; <code>docs/proxy/guides/t3-code</code></td>
+<td>Agent-permission log design; org controls <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>Vulnerability scanning / patch SLAs?</td>
+<td>CI runs <code>cargo-deny</code>, Nix checks, SQLCipher advisory audits; Dec 2026 commits show kernel/dependency updates and auth-throttling hardening <code>[C]</code>. No public cloud/host vulnerability scanning cadence or remediation SLAs.</td>
+<td><code>Partial</code></td>
+<td>repo workflows; <code>maple.ai/changelog</code></td>
+<td>Scanning cadence + patch SLA <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>What permission modes/defaults exist for Maple Work and ACP hand-offs?</td>
+<td>Work exposes Auto/Full modes; T3 Code/ACP tasks default to Full access; no org-level default or restriction found <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/work</code>; <code>docs/proxy/guides/t3-code</code>; repo</td>
+<td>Org policy controls and safer defaults <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="34-incident-response">3.4 Incident response</h3>
+<p><em>What buyers test here: is there a tested plan, a contractual notification clock, a way to report vulnerabilities, and a containment path?</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td>Formal, tested IR plan?</td>
+<td>No public IR plan, severity tiers, on-call rotation or tabletop history <code>[C]</code>. Only an operational SQL runbook for bounded multi-account deletion is public.</td>
+<td><code>Gap</code></td>
+<td>repo account-deletion doc; <code>maple.ai/terms</code></td>
+<td>IR plan + tabletop status <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>Contractual breach-notification SLA?</td>
+<td>None published (24 h / 48 h / 72 h) <code>[C]</code>. Terms §1.2 requires <em>users</em> to notify Maple of suspected breaches; the privacy notice has no breach timeline.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/terms</code> §1.2; <code>maple.ai/privacy</code></td>
+<td>Breach SLA target <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>Vulnerability reporting / CVD?</td>
+<td>The proof page lists an email contact; GitHub is public; no <code>security.txt</code>, CVD policy, triage SLA or bug bounty found <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/proof</code>; repo</td>
+<td><code>security@</code> monitoring, safe harbour, ack SLA <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Containment / key revocation / forensics?</td>
+<td>Server-side session revocation and a bounded cascade-deletion runbook exist <code>[C]</code>. Enclave PCR emergency rotation, forensic retainer and cyber insurance are not disclosed.</td>
+<td><code>Needs internal confirmation</code></td>
+<td>repo remote-security/account-deletion docs</td>
+<td>Rotation/forensics/insurance status <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="35-vendor-subprocessor-management">3.5 Vendor / subprocessor management</h3>
+<p><em>What buyers test here: can they see who touches their data, on what terms, and what happens if a supplier fails?</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td>Public subprocessor register + advance change notice?</td>
+<td>No public list or notice subscription <code>[C]</code>. Scattered public/code mentions: AWS, Tinfoil, Kagi (web search), Stripe (billing), Cloudflare (edge/Access), OAuth providers; code also references Continuum/Edgeless and — added Dec 2026 — Exa for Web Search V2.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/privacy</code> §3; repo configs</td>
+<td>Complete production subprocessor list <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>How are subprocessors assessed and contractually bound?</td>
+<td>Privacy Notice §3 says third-party contracts restrict processing to Maple's instructions <code>[C]</code>. Tinfoil holds SOC 2 Type II + DPA (15 Dec 2026) + Enterprise BAA scope; Maple's vendor-review cadence and executed contracts are undisclosed.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/privacy</code> §3; Tinfoil public docs</td>
+<td>Vendor-review cadence; executed contracts <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Inference-supplier concentration / failover?</td>
+<td>Dedicated uncensored models run as a <strong>separate attested release with no quiet fallback</strong> (16 Dec blog) <code>[C]</code>; the host appears only in code/configs <code>[inference]</code>, not in the dedicated-inference posts. Other models are routed via Tinfoil + Continuum/Edgeless (code) <code>[inference]</code>; Tinfoil is both supplier and competitor. Dec 2026 repo adds Tinfoil sandbox/CUA wiring and Tinfoil OAuth apps <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/blog</code>; repo <code>proxy_config.rs</code>; Tinfoil public pages</td>
+<td>Contract terms, SLA, continuity plan <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>Third-party MCP connectors &amp; external agents governance?</td>
+<td>Maple Work integrates 26–27 catalog apps, custom MCP servers and external agent hand-offs (Claude Code / Codex / ACP; new T3 Code/ACP tasks run with Full access by default per 28 Dec docs); explicitly <strong>outside</strong> the enclave promise; no org allow/blocklist <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/work</code>; <code>maple.ai/terms</code> §5.3; <code>maple.ai/privacy</code> §4; <code>docs/proxy/guides/t3-code</code></td>
+<td>Org-level allow/blocklist; per-connector data map <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="36-retention-zdr">3.6 Retention / ZDR</h3>
+<p><em>What buyers test here: exactly what is retained, for how long, who can read it, and how deletion propagates.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1</td>
+<td>Contractual and technical ZDR?</td>
+<td><strong>Contradictory public wording:</strong> Teams page says the Proxy API provides ZDR (no retained prompts/responses); System One docs say state, images and answers "are never stored"; TechCrunch (24 Nov) describes "its own version of zero data retention" as a 2027 enterprise pilot; Privacy Notice §1 records API volume/timestamps/error logs <code>[C*]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/teams</code>; <code>maple.ai/docs/proxy/system-one</code>; <code>maple.ai/privacy</code> §1; TechCrunch</td>
+<td>Reconcile; per-route retention truth <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>6.2</td>
+<td>Retention durations &amp; org-configurable TTLs?</td>
+<td>Privacy Notice §7 claims non-memory chats are not retained after the session, while legal docs describe persistent memory; chat history persists encrypted in Postgres until deleted; memory table dormant (no UI toggle); Work history local SQLite; no org TTL <code>[C*]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/privacy</code> §7; <code>maple.ai/terms</code> §5.2; repo</td>
+<td>Memory roadmap + stale legal text <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>6.3</td>
+<td>Deletion propagation across DB/backups?</td>
+<td>Synchronous billing cleanup + Postgres <code>ON DELETE CASCADE</code> (keeps <code>account_deletion_requests</code> audit record + legal/billing metadata); backup purge window unpublished; Work drafts swept after 7 days excluding OS backups <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td>repo account-deletion doc; <code>maple.ai/privacy</code> §7; repo local-store doc</td>
+<td>Backup purge window <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>6.4</td>
+<td>Do you or inference partners train on customer data?</td>
+<td>No: prompts/responses encrypted on device, decrypted only inside attested enclaves; Privacy Notice §1 bars ad/profiling use of sensitive inputs <code>[C]</code>.</td>
+<td><code>Available</code></td>
+<td><code>maple.ai/proof</code>; <code>maple.ai/about</code>; <code>maple.ai/privacy</code> §1</td>
+<td>Contractual no-training warranty in MSA/DPA <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="37-privacy">3.7 Privacy</h3>
+<p><em>What buyers test here: is there a data-processing agreement, can data subjects exercise rights, what metadata is collected, and is the contracting entity clean?</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.1</td>
+<td>GDPR Art. 28 DPA with SCCs?</td>
+<td>No published DPA/SCCs <code>[C]</code>. Privacy Notice §3 says Maple is a processor for API developers and places GDPR/CCPA compliance on the developer.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/privacy</code> §3; sitemap</td>
+<td>DPA/SCCs target <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>7.2</td>
+<td>DSARs (access/export/erasure) and privacy governance?</td>
+<td>Self-serve chat/account deletion + email requests for access/deletion/portability; no response SLA, no DPO/EU-UK representative, no admin-driven team export <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/privacy</code> §7, §11</td>
+<td>DSAR SLA, DPO/representative <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>7.3</td>
+<td>Personal/usage metadata and trackers?</td>
+<td>Collects name, email, phone, social login data, billing, IP, OS/device, usage/API logs, cookies/web beacons/pixels (§1, §5); ignores DNT (§9); anonymous accounts (ID+BTC) exist for individuals, not Teams <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/privacy</code> §1, §5, §9; <code>maple.ai/pricing</code></td>
+<td>Exact analytics/cookie tools; Teams disable option <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>7.4</td>
+<td>Is the contracting legal entity unambiguous across registries?</td>
+<td>Site/Terms/EDGAR/App Store name <strong>Maple Privacy Labs, Inc.</strong>; some public state registry mirrors still reflect the prior corporate name. Confirm current Delaware/Texas entity filings before enterprise contracting.</td>
+<td><code>Needs internal confirmation</code></td>
+<td><code>maple.ai/terms</code>; <code>maple.ai/privacy</code>; public registry records</td>
+<td>Current legal entity and filings <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="38-availability">3.8 Availability</h3>
+<p><em>What buyers test here: uptime commitments, redundancy, disaster recovery and support.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8.1</td>
+<td>Contractual uptime SLA and support tiers?</td>
+<td>None published <code>[C]</code>. Terms §2.2–2.3 allow modification/discontinuation without notice and disclaim support/maintenance obligations.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/terms</code> §2.2–2.3; <code>maple.ai/teams</code></td>
+<td>SLA/support target <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>8.2</td>
+<td>Independent live status monitoring/incident history?</td>
+<td>Public status page (mirrored at <code>/status</code>) shows 90 days no downtime (checked 29 Dec 2026); <code>/health-check</code> excludes DB and upstream inference providers <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/status</code>; repo README</td>
+<td>Health-check scope <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>8.3</td>
+<td>Multi-AZ / multi-region redundancy?</td>
+<td>Deploy configs reference AWS <code>us-east-2</code> and multi-provider routing; uncensored models fail closed without fallback. Multi-AZ enclave/DB failover topology and live dedicated-host redundancy are not published externally <code>[C]</code>.</td>
+<td><code>Needs internal confirmation</code></td>
+<td>repo <code>provider_registry.rs</code>; nitro-deploy doc; <code>maple.ai/changelog</code></td>
+<td>Topology / failover / region <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>8.4</td>
+<td>BCP/DR plans with RPO/RTO and restore tests?</td>
+<td>None public <code>[C]</code>. Work local stores are user-managed, with no Maple backup.</td>
+<td><code>Gap</code></td>
+<td>repo local-store doc</td>
+<td>DR plan / RPO-RTO / test cadence <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="39-audits">3.9 Audits</h3>
+<p><em>What buyers test here: has an independent party checked the controls, the code and the enclave?</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9.1</td>
+<td>Current SOC 2 Type II report (and any interim Type I), its scope (system boundary, trust-services criteria, subservice organizations) and observation-window timing?</td>
+<td>No: proof page (29 Dec 2026) still says "Not yet. Maple is working toward a SOC 2 audit."; TechCrunch/TFTC note SOC 2 starting/in progress; no auditor, scope, criteria or date is public <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/proof</code>; TechCrunch</td>
+<td>Auditor, scope/criteria, timetable <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>9.2</td>
+<td>Independent annual penetration test summary?</td>
+<td>None public <code>[C]</code>. Repo cites Cure53's 2022 review of upstream 1Password <code>cpace</code>, not a Maple audit.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/proof</code>; repo docs</td>
+<td>Pentest plan/date <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>9.3</td>
+<td>Independent audit of enclave/cryptographic implementation?</td>
+<td>Code public (client/Work MIT; backend AGPL-3.0) with reproducible Nix builds + signed production PCR history; Sigstore release statements now verifiable in browser; no independent third-party crypto/TEE audit <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/proof</code>; <code>maple.ai/proof/verify</code>; repo</td>
+<td>Third-party audit plan <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>9.4</td>
+<td>Trust Center and contractual customer audit rights?</td>
+<td>No Trust Center; no audit-rights clause in public Terms <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/terms</code></td>
+<td>Trust centre / audit-rights plan <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="310-personnel">3.10 Personnel</h3>
+<p><em>What buyers test here: who is behind the controls, key-person risk, and people-process hygiene.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10.1</td>
+<td>Security/engineering team structure and key-person risk?</td>
+<td>Small seed-stage team (four profiles on maple.ai/about plus announced Head of Design and Head of Customer Experience). Engineering is founder-led and highly concentrated, which is normal at seed but a standard key-person / bus-factor diligence item for enterprise buyers <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td><code>maple.ai/about</code>; public profiles; git</td>
+<td>Full team/contractor map <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>10.2</td>
+<td>Background checks, NDAs, offboarding procedures?</td>
+<td>No public disclosure of background checks, signed confidentiality/IP agreements, or revocation SLAs <code>[C]</code>.</td>
+<td><code>Needs internal confirmation</code></td>
+<td><code>maple.ai/about</code></td>
+<td>HR/people-process summary <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>10.3</td>
+<td>Security training and mandatory human code review?</td>
+<td>No public record of annual training; heavy AI-agent commit volume backed by CI gates; branch protection/2-person review not provable from source <code>[C]</code>. Counted as <code>Gap</code>: training absent; code review only partly evidenced.</td>
+<td><code>Gap</code></td>
+<td>repo workflows; git history</td>
+<td>Training cadence; branch-protection settings <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>10.4</td>
+<td>Corporate laptops managed via MDM with disk encryption/EDR?</td>
+<td>No public disclosure <code>[C]</code>.</td>
+<td><code>Needs internal confirmation</code></td>
+<td>repo docs</td>
+<td>MDM/EDR confirmation <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="311-data-location">3.11 Data location</h3>
+<p><em>What buyers test here: where data lives, where it flows, and whether residency can be pinned or transferred lawfully.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11.1</td>
+<td>Where are enclaves, DB, logs hosted?</td>
+<td>Repo configs target AWS <code>us-east-2</code> (Nitro enclaves, CloudWatch, SQS, Secrets Manager, sample Postgres); TechCrunch confirms "U.S.-based data center"; exact prod DB host/region not on maple.ai <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td>repo nitro-deploy doc; TechCrunch</td>
+<td>Production region map <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>11.2</td>
+<td>Where do downstream confidential-GPU inference enclaves run?</td>
+<td>Not published; TechCrunch mentions a European partner server for EU support; code mentions Continuum/Edgeless + Tinfoil; model-level GPU regions unknown <code>[C]</code>.</td>
+<td><code>Partial</code></td>
+<td>TechCrunch; repo <code>proxy_config.rs</code>; docs</td>
+<td>Downstream GPU regions <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>11.3</td>
+<td>Can customers pin data residency (US-only/EU-only)?</td>
+<td>No customer-selectable pinning or contractual residency commitment <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/teams</code>; <code>maple.ai/privacy</code></td>
+<td>Residency roadmap <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>11.4</td>
+<td>Cross-border transfer mechanisms for EEA/UK data?</td>
+<td>None specified (no EU SCCs, UK IDTA, DPF or TIA) <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/privacy</code></td>
+<td>Transfer mechanism plan <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="312-baa-hipaa">3.12 BAA / HIPAA</h3>
+<p><em>What buyers test here: can Maple take protected health information under a signed BAA, and is the surrounding programme real?</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Draft answer (public evidence)</th>
+<th>Status</th>
+<th>Evidence</th>
+<th><code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12.1</td>
+<td>Will Maple execute a HIPAA BAA?</td>
+<td>No: Terms §5.1 (not a HIPAA covered entity); therapy guide (19 Nov 2026) says "we don't offer a BAA today. It's a work in progress" <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/terms</code> §5.1; <code>maple.ai/blog</code></td>
+<td>BAA target quarter <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>12.2</td>
+<td>HIPAA Security Rule safeguards and annual Risk Analysis?</td>
+<td>Guidance cites HHS accurately (an encrypted no-view CSP still needs a BAA), but there is no public SRA, HIPAA officer, MFA, BA audit logs or training <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td>therapy guide; HHS cloud guidance search snippet only</td>
+<td>SRA/security officer status <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>12.3</td>
+<td>Downstream BAAs with every subcontractor handling ePHI?</td>
+<td>Unknown: AWS offers BAAs; Tinfoil says Enterprise BAAs can cover Inference API, Containers and Bunkers, per agreement (not Chat or web search); whether Maple holds signed BAAs is unknown <code>[N]</code>.</td>
+<td><code>Needs internal confirmation</code></td>
+<td>Tinfoil public docs; <code>maple.ai/privacy</code></td>
+<td>Executed downstream BAAs <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>12.4</td>
+<td>Can org admins enforce a "HIPAA mode"?</td>
+<td>No org-level kill switch; web search (Kagi v1 / Exa v2), 26–27 MCP connectors, external agent hand-offs and plaintext local Work SQLite/attachments sit outside the enclave/BAA boundary <code>[C]</code>.</td>
+<td><code>Gap</code></td>
+<td><code>maple.ai/work</code>; repo local-store docs</td>
+<td>HIPAA-mode design <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><a id="zdr"></a></p>
+<h2 id="4-zdr-and-data-flow-truth-table">4. ZDR and data-flow truth table</h2>
+<p>One table a GC or CISO can use to ask precise, answerable questions. It is a <strong>public-source reconstruction</strong>: what public sources say per route, who can read the data, and what Maple has to confirm.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>What happens / retention (public evidence)</th>
+<th>Who can read</th>
+<th>Evidence</th>
+<th>Open question <code>[validate with Maple]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chat</strong></td>
+<td>Prompts/responses encrypted on-device, decrypted only inside the attested enclave; chat history stored encrypted in the cloud (Postgres) until deleted; Privacy Notice §7 says non-memory chats are not retained after the session, while persistent history exists; Terms/Privacy still describe "memory" although the memory feature is dormant <code>[C*]</code></td>
+<td>User and attested enclave on shipped path (key-management scope in §2 Key management / Q2.3)</td>
+<td><code>maple.ai/proof</code>; <code>maple.ai/privacy</code> §7; <code>maple.ai/terms</code></td>
+<td>Reconcile privacy notice vs actual retention; backup purge window; stale memory text <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>Maple Work</strong></td>
+<td>Local history in plain SQLite in release builds (password mode debug-only); attachments plaintext; drafts swept after 7 days (excludes OS backups); model calls use the same enclaves; hand-offs, web search and connected apps sit outside the enclave promise <code>[C]</code></td>
+<td>Local device user; enclave for model calls; third parties for hand-offs</td>
+<td><code>maple.ai/work</code>; repo local-store docs</td>
+<td>SQLCipher/local-store encryption date; org agent-permission logs <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>Proxy API</strong></td>
+<td>Teams page: "provides zero data retention (ZDR), so API prompts and responses are not retained"; Privacy Notice §1 logs API volume, timestamps and error logs; TechCrunch (24 Nov 2026) places "its own version of zero data retention" in a 2027 enterprise pilot; upstream Tinfoil API says prompt/response content is not retained apart from temporary encrypted prompt caching <code>[C*]</code></td>
+<td>User and attested enclave on shipped path; metadata retained; upstream enclave for inference (key-management scope in §2 Key management / Q2.3)</td>
+<td><code>maple.ai/teams</code>; <code>maple.ai/privacy</code> §1; TechCrunch; Tinfoil public FAQ</td>
+<td>Reconcile ZDR claim vs 2027 pilot; exact log fields and retention <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>Web search</strong></td>
+<td>Kagi is the search provider in public mentions (v1 endpoints); <strong>Exa</strong> was added in Dec 2026 for Web Search V2 endpoints <code>/v2/web/search</code> and <code>/v2/web/contents</code> (code only — not named on the public privacy page); web search is outside the enclave promise <code>[C*]</code></td>
+<td>Search provider sees queries; whether/what Maple sees is not public</td>
+<td><code>maple.ai/work</code> blog; <code>maple.ai/privacy</code> §3; repo</td>
+<td>What leaves to Kagi/Exa; their retention; per-route retention <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>Connected apps / MCP</strong></td>
+<td>Maple Work integrates 26–27 catalog apps and custom MCP servers; third-party practices are governed by their own terms; explicitly outside the enclave promise; no org allowlist <code>[C]</code></td>
+<td>Third-party app; user; Maple metadata</td>
+<td><code>maple.ai/work</code>; <code>maple.ai/terms</code> §5.3; <code>maple.ai/privacy</code> §4</td>
+<td>Org-level MCP allow/blocklist; per-connector data map <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>External agents (Claude Code / Codex / ACP)</strong></td>
+<td>Hand-off to an external agent is explicitly outside the enclave promise <code>[C]</code></td>
+<td>External vendor (Anthropic/OpenAI), per their terms</td>
+<td><code>maple.ai/work</code>; <code>maple.ai/privacy</code> §4</td>
+<td>Org controls; what context is sent by default <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>Account / billing metadata</strong></td>
+<td>Name, email, phone, social login data, billing (Stripe), IP, OS/device, usage/API logs, cookies/beacons/pixels; anonymous accounts (ID+BTC) exist for individuals, not Teams; DNT is ignored <code>[C]</code></td>
+<td>Maple (account/billing staff)</td>
+<td><code>maple.ai/privacy</code> §1, §5, §9; <code>maple.ai/pricing</code></td>
+<td>Exact analytics/cookie tools; retention schedule; Teams opt-out <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td><strong>Tinfoil (inference supplier)</strong></td>
+<td>Tinfoil's public docs say it does not see prompts or completions; it sees per-request billing metadata (input/output token counts, model name, timestamp) and network metadata, and — in Tinfoil Chat only — safeguard violation flags plus a conversation ID. Its API retains no prompt/response content after the response apart from temporary prompt caching in encrypted enclave memory <code>[C]</code></td>
+<td>Tinfoil's enclave only; Tinfoil sees billing and network metadata</td>
+<td>Tinfoil public security FAQ / llms docs</td>
+<td>Whether Maple holds a Tinfoil BAA; flow-down terms <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<h3 id="the-zdr-contradiction-what-public-sources-say">The ZDR contradiction — what public sources say</h3>
+<p>Four public statements describe <strong>three different retention regimes</strong>. All four were unchanged as of 29 Dec 2026.</p>
+<ol>
+<li><strong>Teams FAQ (<code>maple.ai/teams</code>):</strong> "Maple Proxy API … provides zero data retention (ZDR), so API prompts and responses are not retained." — present tense, scoped to the Proxy API in that sentence, no plan/date caveat.</li>
+<li><strong>System One docs (<code>maple.ai/docs/proxy/system-one</code>, updated 12 Dec 2026):</strong> "The state, the images and the answers are decrypted only inside Maple's attested enclave and the model provider's attested confidential-computing enclave, and are <strong>never stored</strong>."</li>
+<li><strong>Privacy Notice (revised 20 Oct 2026, §1 and §7):</strong> API: "we collect information about your API usage, including <strong>request volume, timestamps, and error logs</strong>"; §7: "<strong>minimal</strong> data retention"; conversational data without memory enabled "is not retained after your session ends"; memory-vault retention if memory is enabled; account metadata retained. (The memory feature is not shipped; the text is stale.)</li>
+<li><strong>TechCrunch (24 Nov 2026):</strong> "<strong>Next year</strong>, Maple plans to enter the enterprise market with pilot work, where it will offer <strong>its own version of</strong> zero data retention. (Maple <strong>doesn't retain most</strong> of the customers' data, but when it has to, that data is encrypted.)"</li>
+</ol>
+<p><strong>Three distinct conflicts:</strong>
+- <strong>Time/scope</strong> — is ZDR live today (Teams page) or a 2027 enterprise "own version" (TechCrunch)? Is the Teams sentence describing the same capability as the pilot?
+- <strong>Content vs metadata</strong> — "prompts and responses are not retained" and "never stored" vs "we collect API usage: volume, timestamps, error logs" and "minimal retention". ZDR can coexist with metadata logging, but the public text never says so, and error-log contents and retention periods are undefined.
+- <strong>Chat/route family</strong> — "not retained after your session ends" vs encrypted history persisted until deletion, plus a memory paragraph for a feature that does not exist in the product.</p>
+<p><strong>Why it matters:</strong> it is the single place a CISO or GC is most likely to stop. The answer to "do you have ZDR?" depends on which page the buyer read; procurement will ask for a DPA/ZDR addendum with data categories, retention periods, deletion, logs and subprocessors — and no DPA/SCCs is published. For a company whose brand is "don't trust, verify", aligning these four surfaces is primarily coordination/documentation work after batched engineering/security validation of actual route behavior; it is a fast trust win before enterprise legal reviews start.</p>
+<p><strong>What a satisfactory resolution looks like — decision and wording owned by Maple's CEO/CTO/Legal; the enterprise/trust owner surfaces it and tracks it to closure:</strong> (1) one per-route position agreed — content vs metadata, at rest, logs, retention duration, backups, who can read; (2) one consistent public statement across the four surfaces, including what the 2027 pilot changes; (3) a route-by-route retention table plus a DPA/ZDR addendum covering definitions, exclusions, deletion, subprocessors and Tinfoil flow-down.</p>
+<p><strong>Approach:</strong> this is what a buyer can piece together publicly plus the conflict. The internal truth is not guessed here — it needs confirmation from Maple (see the <code>[validate with Maple]</code> column).</p>
+</blockquote>
+<hr />
+<p><a id="roadmap"></a></p>
+<h2 id="5-remediation-roadmap-readiness-stages">5. Remediation roadmap — readiness stages</h2>
+<p><strong>Sequencing hypothetical, not a 90-day product plan.</strong> The non-feature coordination lane can begin immediately if Maple wants it. Engineering controls are undated until the CTO scopes them against validated buyer needs and current product priorities. No Type I/II, BAA, IAM or pentest date is implied for Maple.</p>
+<p><strong>Assumptions, not commitments.</strong> The main page's H1 2027 / H2 2027 / H1 2028 / H2 2028 windows are alternative scenario targets; these are sequential readiness stages, not calendar commitments. Relative phases; modelled on a team of 6 public roles plus a fractional vCISO/counsel; excludes US healthcare until a BAA exists. Benchmarks are public industry ranges or labelled estimates — not Maple dates, costs or promises. Not legal or audit advice; counsel and the auditor confirm.</p>
+<p><strong>Shape of expectations, not technical answers.</strong> This is the order in which a CISO or design partner will expect to see evidence. How each item is met — architecture, build-vs-buy, legal position — is Maple's decision (CEO/CTO/Legal/engineering). The enterprise/trust owner surfaces gaps, owns the buyer-facing work (questionnaire answers, DPA/subprocessor/trust-centre coordination, evidence and status), secures the answer from the owner, and keeps the process moving.</p>
+<h3 id="table-a-sequencing-today-trust-foundation-enterprise-controls-audited-soc-2-type-ii-type-i-optional-interim">Table A — sequencing (Today → Trust foundation → Enterprise controls → Audited — SOC 2 Type II; Type I optional interim)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Workstreams</th>
+<th>Outcome / done-when</th>
+<th>Owner model</th>
+<th>Dependency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trust foundation</strong> — coordination/documentation blockers after batched engineering/security validation (roughly first 30 days <code>[assumption]</code>)</td>
+<td>Secure a signed-off per-route retention position and remove stale memory text (CEO/CTO/Legal); confirm the current legal name and registry filings (CEO/Legal); draft DPA + EU SCCs + 48–72 h breach SLA; publish <code>/subprocessors</code> (with 14–30-day notice), <code>security.txt</code>, region disclosure, v1 trust centre; stand up GRC platform, MDM/EDR, background checks, security training, IR plan + tabletop; lock SOC 2 audit firm and pentest vendor</td>
+<td>ZDR conflict surfaced and position signed off; baseline legal/IR artefacts live; auditor and pentest booked</td>
+<td>CEO + Legal + CTO; fractional vCISO; Enterprise/trust owner</td>
+<td>Counsel, vCISO, external auditor/vendors</td>
+</tr>
+<tr>
+<td><strong>Enterprise controls — part 1</strong>: P0 product controls and third-party proof (roughly days 31–60 <code>[assumption]</code>)</td>
+<td>MFA/passkeys available and org-enforceable; admin roles + org feature controls; external pentest + remediation + redacted attestation letter; SOC 2 Type I readiness + fieldwork; Sigstore release-verification enforcement decided/set; Work local-store encryption decided with engineering</td>
+<td>MFA and RBAC shipped or scheduled with engineering; shareable pentest letter; Type I fieldwork under way</td>
+<td>Product/Engineering + auditor + pentest firm (decisions: CTO)</td>
+<td>Engineering capacity; auditor schedule</td>
+</tr>
+<tr>
+<td><strong>Enterprise controls — part 2</strong>: scale and the SOC 2 bridge (roughly days 61–90 <code>[assumption]</code>)</td>
+<td>SOC 2 Type I report (or readiness letter) + open a 3–6 month Type II observation window; SAML/OIDC SSO + SCIM; tenant metadata-only audit logs + SIEM drain + Work agent-permission export; publish enterprise uptime SLA and a tested DR restore</td>
+<td>Type I report/readiness; SSO/SCIM and audit log live; SLA and DR documented</td>
+<td>Engineering + GRC + IdP broker</td>
+<td>Type I findings; IdP vendor</td>
+</tr>
+<tr>
+<td><strong>Audited — SOC 2 Type II / post-SOC 2</strong> (after 90 days; observation 3–12 months <code>[assumption]</code>)</td>
+<td>SOC 2 Type II report; downstream AWS/Tinfoil/DB BAAs + HIPAA security risk analysis + "HIPAA mode" before US healthcare; EU residency pinning for EU expansion</td>
+<td>Type II report; BAA programme; residency option</td>
+<td>CEO/Legal + CTO + Enterprise/trust owner</td>
+<td>Type II observation period; supplier BAAs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SOC 2 timing assumption:</strong> SOC 2 readiness is a process and evidence lift, not a multi-quarter product build; the final target is a Type II report, which adds a 3–12 month observation window (roughly 3–6+ months here). Type I is optional as an interim milestone. <code>[assumption]</code> <code>[validate with Maple]</code> The longer constraints are buyer-required controls, procurement and referenceable contracts.</p>
+<p><strong>Target-window cross-link (only if enterprise is in the mix).</strong> These are scenario dependencies, not Maple commitments:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Series A target window</th>
+<th>Readiness minimum ahead of enterprise revenue <code>[inference]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1 2027</td>
+<td>Trust foundation + Enterprise controls substantially complete; SOC 2 readiness/audit in progress (Type II target; Type I optional interim)</td>
+</tr>
+<tr>
+<td>H2 2027</td>
+<td>Trust foundation + Enterprise controls substantially complete; SOC 2 Type I complete (optional interim) and Type II observation underway</td>
+</tr>
+<tr>
+<td>H1 2028</td>
+<td>Trust foundation + Enterprise controls complete; SOC 2 Type II complete; BAA/residency only if sector requires</td>
+</tr>
+<tr>
+<td>H2 2028</td>
+<td>All prior stages complete; repeatable controls evidence; BAA/residency only if sector requires</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="table-b-public-benchmarks-labelled-assumptions-not-maple-commitments">Table B — public benchmarks (labelled assumptions, not Maple commitments)</h3>
+<p><em>Public market references, including vendor names and prices, are for scoping only — not vendor recommendations.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Workstream</th>
+<th>Benchmark effort / timeline</th>
+<th>Benchmark external cost</th>
+<th>Source / label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOC 2 Type I → II</td>
+<td>Pre-audit prep 1–3 months; observation period 3–12 months; report turnaround 2–6 weeks; ~300–700 internal hours in year 1 <code>[assumption]</code></td>
+<td>Audit fee $10k–$50k (Vanta) / $5k–$60k (Secureframe); all-in first year $10k–$80k+ (Vanta) vs $80k–$350k (Secureframe); GRC platform ~$7.5k–$25k/yr <code>[assumption]</code></td>
+<td>Vanta and Secureframe published benchmarks (Dec 2026) <code>[assumption]</code></td>
+</tr>
+<tr>
+<td>HIPAA BAA programme</td>
+<td>3–6 months layered onto SOC 2 (risk analysis, policies, training, downstream BAAs, HIPAA mode); BAA legal review 1–4 weeks <code>[assumption]</code></td>
+<td>~$22k–$110k+ all-in is a derived estimate (sum of Vanta line items) <code>[assumption]</code></td>
+<td>Vanta line items (derived); HHS sample BAA provisions search snippet only</td>
+</tr>
+<tr>
+<td>2FA / passkeys</td>
+<td>TOTP MVP 1–2 engineering weeks; WebAuthn/passkeys with recovery + cross-device 4–12 engineering weeks <code>[assumption]</code></td>
+<td>$0 open-source libraries + internal engineering</td>
+<td>NIST SP 800-63B-4; W3C WebAuthn</td>
+</tr>
+<tr>
+<td>SSO / SCIM</td>
+<td>Standard SaaS IdP overlay: 1–3 engineering weeks; likely longer on Maple given enclave key-wrapping and encrypted org offboarding semantics <code>[assumption]</code></td>
+<td>WorkOS published pricing: $125/mo per SSO connection + $125/mo per Directory Sync connection (volume tiers down to $65)</td>
+<td>WorkOS pricing page (captured Dec 2026)</td>
+</tr>
+<tr>
+<td>Audit logs &amp; SIEM</td>
+<td>Overlay 1–2 engineering weeks; custom immutable store + drains 1–3 engineering months <code>[assumption]</code></td>
+<td>WorkOS: capture/export $0/mo; SIEM streaming $125/mo per connection; retention $99/mo per 1M events (confirm tiers)</td>
+<td>WorkOS pricing page (captured Dec 2026)</td>
+</tr>
+<tr>
+<td>Trust centre</td>
+<td>1–2 weeks once policies and subprocessors exist <code>[assumption]</code></td>
+<td>Bundled in GRC platform, or $0 static page + manual NDA <code>[assumption]</code></td>
+<td>Vanta/Secureframe trust-centre pages</td>
+</tr>
+<tr>
+<td>Penetration test</td>
+<td>3–5 weeks end-to-end <code>[assumption]</code></td>
+<td>$5k–$20k typical SaaS web/API <code>[assumption]</code>; higher with enclave, crypto and desktop scope</td>
+<td>General market range <code>[assumption]</code></td>
+</tr>
+<tr>
+<td>IR plan / SLA</td>
+<td>2–4 weeks for IR plan, severity matrix, SLA, <code>security.txt</code> and first tabletop <code>[assumption]</code></td>
+<td>$2k–$10k fractional vCISO/counsel review <code>[assumption]</code>; $0 with NIST 800-61r3 templates</td>
+<td>NIST SP 800-61r3; GDPR Art. 33</td>
+</tr>
+<tr>
+<td>Subprocessor list &amp; DPA</td>
+<td>1–2 weeks inventory + publish <code>/subprocessors</code> + notice clause <code>[assumption]</code></td>
+<td>~$1.5k–$5k privacy counsel for DPA/SCCs/UK IDTA <code>[assumption]</code></td>
+<td>GDPR Art. 28; Tinfoil DPA benchmark</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><a id="appendix-a"></a></p>
+<h2 id="6-appendix-a-enterprise-controls-requirements">6. Appendix A — Enterprise controls requirements</h2>
+<p>Written from the <strong>buyer procurement side</strong>: the requirements a CISO or GC would expect in an MSA or security addendum. This is a requirements list, not a Maple roadmap. The enterprise/trust owner surfaces these requirements and their acceptance criteria; how Maple meets them (design, build-vs-buy, sequencing) is for engineering and the CTO to decide.</p>
+<p><strong>Enterprise pricing &amp; controls reality (2025–2026 public contracts):</strong> observed annual AI contracts populate all four bands: &lt;$25k (SMB/pilots), $25k–$50k (departmental/initial land, often capped packs), $100k–$250k (core agency/mid-market production, often with much larger multi-year ceilings), and $250k+ (enterprise-wide/FedRAMP/platform rollouts) <code>[C]</code>. Baseline controls (SSO/SCIM, RBAC, audit logs, DPA, SOC 2) are now expected even at $25k–$50k in horizontal enterprise products, while $100k+ deals add spend caps and residency. Data residency is the clearest empirically priced privacy lever: Azure PTUs carry +10%–20% data-zone and +100%–172% single-region premiums, while Confidential H100 GPU list prices match standard H100 (0% premium) <code>[C]</code>. Full list-versus-negotiated evidence is in <a href="/battlecards/">Competitor Battlecards</a>.</p>
+<p><strong>How to use:</strong> <strong>P0</strong> = a potential deal blocker only when a specific buyer policy or chosen deployment makes it one, not a universal Maple priority; <strong>P1</strong> = blocks scale deals when buyer policy requires it; <strong>P2</strong> = sector/region expansion.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Buyer requirement</th>
+<th>Current state (public)</th>
+<th>Acceptance criteria</th>
+<th>Dependency</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>MFA / passkeys</strong></td>
+<td>Mandatory 2FA (TOTP + phishing-resistant WebAuthn) for users and admins (NIST SP 800-63B-4; SOC 2 CC6.1)</td>
+<td>Absent; password/OAuth + recovery code + Sessions &amp; Devices; signup/login throttling hardened Dec 2026</td>
+<td>TOTP + FIDO2 passkeys; org "require MFA"; tested recovery</td>
+<td>Product/Engineering (auth)</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>SSO / SCIM</strong></td>
+<td>SAML 2.0/OIDC + SCIM JIT provisioning and instant offboarding (CC6.2; RFC 7644)</td>
+<td>Manual invites; removed member reverts to Free</td>
+<td>Okta/Entra/Google SAML+OIDC self-serve; SCIM revokes tokens and locks org data</td>
+<td>IdP broker (e.g. WorkOS) + Engineering</td>
+<td><strong>P1</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Audit log / export</strong></td>
+<td>Tamper-evident org security/admin/usage log + CSV/JSON + SIEM streaming (CC7.2; ISO 27001 A.8.15)</td>
+<td>Personal 90-day Sessions &amp; Devices only; per-API-key spend tracking is not an audit log</td>
+<td>Metadata-only event stream (auth, admin, seat, API key, policy), ≥1 year retention, webhook/S3/SIEM</td>
+<td>Engineering (+ audit store)</td>
+<td><strong>P1</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Admin roles</strong></td>
+<td>Least-privilege RBAC (Owner / Security Admin / Billing / Auditor) + org feature locks (CC6.3; ISO 27001 A.5.15)</td>
+<td>Single flat Team Administrator; no toggles</td>
+<td>≥3 roles; toggles for models, web search (Kagi/Exa), MCP apps, external agents, local plain store</td>
+<td>Product/Engineering</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Retention / ZDR controls</strong></td>
+<td>Unambiguous ZDR + org-configurable retention/auto-purge across Chat/Work/API (C1.1–1.2; GDPR Art. 5)</td>
+<td>Contradictory statements (Teams ZDR vs 2027 pilot vs System One "never stored"); stale memory text; no TTL</td>
+<td>Reconciled ZDR truth table; enforced zero-persistence mode; org TTL 0–365 days; verified cascade/backup purge</td>
+<td>Product/Engineering + Legal</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>BAA / HIPAA mode</strong></td>
+<td>Signed BAA + isolated eligible configuration + downstream BAAs (45 CFR 164; HHS cloud guidance)</td>
+<td>No BAA; Terms §5.1 permits health-related data input while disclaiming HIPAA covered-entity status; therapy guide says no identifiable client data without a BAA (none offered); downstream chain unknown</td>
+<td>Executed AWS/Tinfoil/DB BAAs; security risk analysis; HIPAA mode disabling web search/MCP/external agents/plain store; signed BAA</td>
+<td>Legal + vCISO + Engineering + AWS/Tinfoil</td>
+<td><strong>P2</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Data residency</strong></td>
+<td>Transparent hosting regions + opt-in US/EU pinning (GDPR Chapter V); explicit cloud price premium exists (+10%–20% data zone, +100%–172% single-region on Azure PTUs) <code>[C]</code></td>
+<td>AWS <code>us-east-2</code> in configs; EU partner mention; no pinning</td>
+<td>Published region matrix; contractual pinning for Nitro + DB + inference</td>
+<td>Infrastructure + suppliers + Legal</td>
+<td><strong>P0</strong> for publishing the region matrix / <strong>P2</strong> for residency pinning</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Subprocessor notice</strong></td>
+<td>Public register + purpose/location + ≥14–30-day notice and objection (Art. 28(2))</td>
+<td>None; vendors scattered (now incl. Exa for Web Search V2)</td>
+<td>Live <code>/subprocessors</code> + subscribe + DPA notice clause</td>
+<td>Legal + CTO/Ops</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Incident SLA</strong></td>
+<td>Written IR plan + breach-notification SLA (24–72 h) + CVD <code>security.txt</code> (NIST 800-61r3; GDPR Art. 33)</td>
+<td>No public IR plan/SLA/CVD; Terms only asks users to notify Maple</td>
+<td>Tested IR plan; MSA/DPA SLA ≤48–72 h; <code>/.well-known/security.txt</code> + CVD SLA</td>
+<td>Legal + CTO + vCISO</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Trust centre</strong></td>
+<td>Self-serve portal: security overview, status/attestation links, policies, NDA-gated reports</td>
+<td><code>/proof</code> and <code>/status</code> only</td>
+<td><code>trust.maple.ai</code> (GRC tool or static + clickwrap NDA) with architecture, subprocessors, pentest summary, SOC 2</td>
+<td>GRC vendor + Enterprise/trust owner</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Pen-test summary</strong></td>
+<td>Annual independent penetration test (enclave/API/auth/Work) + shareable letter (OWASP WSTG; CC4.1)</td>
+<td>None public (upstream Cure53 2022 note only)</td>
+<td>Reputable firm test; High/Critical remediated and retested; redacted summary in trust centre</td>
+<td>External pentest firm + Engineering</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Agent permission logs</strong></td>
+<td>Tamper-evident org log of Maple Work tool executions, classifier hazards, approvals, hand-offs (CSA AICM; OWASP Agentic)</td>
+<td>Local SQLite transcripts only</td>
+<td>Metadata-only org stream (tool, mode, hazard/decision, approve/deny, hand-off target; no contents) to SIEM</td>
+<td>Product/Engineering</td>
+<td><strong>P1</strong></td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Model allowlist / model governance</strong></td>
+<td>Org-enforceable model allowlist incl. blocking uncensored/abliterated and PRC-origin models; model provenance/licensing disclosure</td>
+<td>No org allowlist found; uncensored/abliterated and PRC-origin models selectable; GLM-5.4 licensing note</td>
+<td>Org policy to allow/block models; provenance/licensing statement; sector-policy answer</td>
+<td>Product/Engineering + Legal</td>
+<td><strong>P1</strong> (P0 for PRC-restricted buyers)</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Commercial packaging</strong></td>
+<td>Annual invoicing/PO/MSA, order forms, spend caps and seat/usage terms; enterprise SKU above the 100-seat Team cap</td>
+<td>Team self-serve, 2–100 seat cap ($36k/yr per org); no enterprise package</td>
+<td>Enterprise order form + annual billing; cap lift/enterprise pricing; PO/security addendum process</td>
+<td>Sales ops/Business ops + Legal</td>
+<td><strong>P1</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Org spend caps / budget ceilings</strong></td>
+<td>Hard org-level and project-level spend caps, alerts, overage controls and committed-use discounts; annual capped packs</td>
+<td>No org controls; per-API-key spend limits only; 64% of enterprise buyers demand caps (ICONIQ); 78% of IT leaders hit unexpected AI charges (Zylo)</td>
+<td>Org/project hard caps, alerts, overage policy, committed-use discount structure</td>
+<td>Product/Engineering + Finance</td>
+<td><strong>P1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><a id="appendix-b"></a></p>
+<h2 id="7-appendix-b-customer-facing-security-trust-overview-plain-language">7. Appendix B — Customer-facing Security &amp; Trust Overview (plain language)</h2>
+<p><em>A working draft for Maple's customer-facing team — written to hand off to <strong>Maple's design and customer-experience teams</strong>. Everything here traces to §3, §4 and Appendix A. Do not publish until Maple's security/legal owners confirm the open items and Design/CX own the page. Not legal advice.</em></p>
+<h3 id="what-maple-can-see-and-cannot-see">What Maple can see and cannot see</h3>
+<ul>
+<li><strong>Your chats and model calls:</strong> messages are encrypted on your device and decrypted only inside attested enclaves — Maple's AWS Nitro enclave and the model's own attested enclave, verified by Maple's enclave. Maple does not train on chats. <strong>Key-management scope:</strong> confirm and publish Maple's official threat-model note on enclave key wrapping, KMS attestation policies and recovery tradeoffs before shipping this page to buyers <code>[validate with Maple]</code>.</li>
+<li><strong>What Maple can see:</strong> account and billing details (name, email, payment, device/IP, usage logs) needed to run the service.</li>
+<li><strong>What is outside the enclave promise:</strong> web search, connected apps/MCP, and external agent hand-offs. Those providers see what you send them.</li>
+<li><strong>On your device:</strong> in the current Maple Work release, local history and attachments are stored unencrypted on your machine (local encryption is not shipped yet). Treat the device as the trust boundary.</li>
+</ul>
+<h3 id="what-attestation-proves-and-doesnt">What attestation proves — and doesn't</h3>
+<ul>
+<li><strong>Proves:</strong> your browser can check that the enclave is running software Maple approved. It verifies a fresh nonce, Amazon's Nitro certificate chain, an ECDSA P-384 signature, and the PCR0 fingerprint against Maple's signed release history — plus a <strong>Sigstore release statement</strong> logged in Sigstore's public Rekor v2 log (in-toto statement, AWS KMS P-384 key, timestamp, PCR0/1/2 match).</li>
+<li><strong>Doesn't prove:</strong> that the model enclave is what you think (Maple's enclave verifies it before forwarding a prompt; you do not attest it directly); that every release check is enforced (release-statement checks are report-only by default with opt-in fail-closed enforcement in the SDK); that the approved image was built from the public source (a documented Nix rebuild ties the two together); or that the code running the browser check is honest (that JavaScript is served by Maple — verify locally with Cosign). There is no independent third-party crypto/TEE audit yet.</li>
+</ul>
+<h3 id="zdr-what-maple-can-say-today">ZDR — what Maple can say today</h3>
+<p>Maple's pages are not yet consistent about zero data retention. The Teams FAQ says the Proxy API does not retain API prompts and responses; the System One docs say state, images and answers are never stored; the Privacy Notice says API usage metadata (request volume, timestamps, error logs) is collected and describes a memory feature that is not shipped; press coverage places "its own version of zero data retention" in a 2027 enterprise pilot. <strong>Open item for Maple:</strong> publish one per-route retention table and a DPA/ZDR addendum stating which statement governs each route. Until then, treat "ZDR" as route-specific and ask Maple for the current per-route position.</p>
+<h3 id="third-parties">Third parties</h3>
+<ul>
+<li><strong>Tinfoil</strong> is an inference supplier (and a competitor). Its public docs say no prompt/response content is retained after the response apart from temporary encrypted prompt caching in enclave memory. Its BAA scope is published by Tinfoil; whether Maple holds one, and on what terms, is not public.</li>
+<li><strong>Web search:</strong> Kagi (v1) and Exa (v2 endpoints, added December 2026). Neither is covered by the enclave promise; queries leave Maple's enclave.</li>
+<li><strong>Connected apps/MCP and external agents (Claude Code, Codex, ACP; T3 Code/ACP tasks run with Full access by default):</strong> governed by the third party's terms, outside the enclave promise. There is no org-level allow/blocklist yet.</li>
+</ul>
+<h3 id="10-minute-verification-5-steps-at-mapleaiproofverify">10-minute verification — 5 steps at <code>maple.ai/proof/verify</code></h3>
+<ol>
+<li><strong>Nonce</strong> — your browser makes a random number and checks it comes back inside the signed document.</li>
+<li><strong>Amazon's certificate</strong> — the document's chain ends at Amazon's published Nitro root certificate.</li>
+<li><strong>Signature</strong> — the ECDSA P-384 signature over the document verifies.</li>
+<li><strong>Fingerprint</strong> — PCR0 matches an entry in Maple's signed release history on GitHub.</li>
+<li><strong>Sigstore release statement</strong> — the in-toto statement verifies in your browser and matches PCR0, PCR1 and PCR2.</li>
+</ol>
+<p>What this check does not cover: the JavaScript served by Maple, and anything beyond chat contents. <strong>Then verify locally:</strong> download the bundle, public key and trusted root and run the Sigstore check with Cosign v3.1.4+; rebuild the enclave with the documented Nix command and compare the PCR values to tie the approved image to the public source.</p>
+<h3 id="buyer-faq">Buyer FAQ</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Plain-language answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can Maple read my chats?</td>
+<td>Not on the shipped enclave path: messages are encrypted on your device and decrypted only inside attested enclaves. Account/billing metadata is visible to Maple. [Draft placeholder — confirm final threat-model and key-recovery wording with CTO/Security before customer release.]</td>
+</tr>
+<tr>
+<td>Do you train on my data?</td>
+<td>No. Chats are encrypted to attested enclaves on the shipped path, and Maple's privacy notice bars ad/profiling use of sensitive inputs. Ask for a contractual no-training warranty in the DPA.</td>
+</tr>
+<tr>
+<td>Where is my data stored?</td>
+<td>Repo configs target AWS <code>us-east-2</code>; downstream GPU regions are not published; no customer-selectable residency yet.</td>
+</tr>
+<tr>
+<td>Can I get a SOC 2 report or a BAA?</td>
+<td>Not today. Maple is working toward a SOC 2 audit and does not offer a BAA yet.</td>
+</tr>
+<tr>
+<td>What happens when I delete my account?</td>
+<td>Account deletion cascades through the database, with billing metadata kept for legal obligations; the backup purge window is not published.</td>
+</tr>
+<tr>
+<td>Do you support SSO, MFA or audit logs?</td>
+<td>Not yet. Login is email/password or OAuth, with recovery codes and session revocation; there is no SAML/OIDC SSO, SCIM, MFA/passkeys or org audit log/export yet.</td>
+</tr>
+<tr>
+<td>Who are your subprocessors?</td>
+<td>No public register yet. Public/code references include AWS, Tinfoil, Continuum, Edgeless, Kagi, Exa, Stripe, Cloudflare and OAuth providers.</td>
+</tr>
+<tr>
+<td>What is outside the enclave promise?</td>
+<td>Web search, connected apps/MCP, external agent hand-offs, and local Maple Work history/attachments in the current release.</td>
+</tr>
+<tr>
+<td>What does "zero data retention" mean here?</td>
+<td>It is not yet stated consistently across Maple's pages. Ask Maple for the current per-route retention position.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="collaboration-boundary">Collaboration boundary</h3>
+<p>This appendix is raw input for Maple's CTO, counsel, Design, CX and Growth to use, adapt or discard. It does not prescribe internal owners, publication or an approval chain. Maple's owners decide what is accurate and what ships. If useful, Chris can coordinate validated evidence and drafts without becoming a gate for other teams.</p>
+<h3 id="ask-us-next-step">Ask us / next step</h3>
+<p>Request list: current per-route retention position; draft DPA/ZDR addendum when available; subprocessor list; pentest summary when available; architecture walkthrough; NDA-gated documents.</p>
+<hr />
+<p><a id="sources"></a></p>
+<h2 id="8-sources-and-assumptions">8. Sources and assumptions</h2>
+<h3 id="81-public-sources">8.1 Public sources</h3>
+<ul>
+<li><strong>Maple public surfaces:</strong> <code>maple.ai/</code> (home); <code>maple.ai/proof</code>, <code>maple.ai/proof/verify</code>, <code>maple.ai/privacy</code>, <code>maple.ai/terms</code>, <code>maple.ai/teams</code>, <code>maple.ai/work</code>, <code>maple.ai/pricing</code>, <code>maple.ai/changelog</code>, <code>maple.ai/blog</code>, <code>maple.ai/docs/proxy/models</code>, <code>maple.ai/docs/proxy/system-one</code>, <code>maple.ai/docs/proxy/guides/t3-code</code>, <code>maple.ai/about</code>, <code>maple.ai/careers</code>, <code>maple.ai/status</code>, <code>maple.ai/open-weights</code>, <code>maple.ai/privacy-timeline</code> (all captured 29 Dec 2026).</li>
+<li><strong>Public code and release history:</strong> <code>github.com/MaplePrivacyLabs/Maple</code> (client/Work MIT; backend AGPL-3.0; docs, release history and signed PCR history), inspected 29 Dec 2026.</li>
+<li><strong>Third-party reporting and public benchmarks:</strong> TechCrunch, 24 Nov 2026 (seed round / 2027 enterprise pilot); TFTC (Nov 2026); Tinfoil public docs (security FAQ, DPA, trust centre, HIPAA guidance, pricing); WorkOS pricing; Vanta and Secureframe SOC 2 / HIPAA benchmark pages; Texas Comptroller franchise-tax record and OpenCorporates Delaware mirror; EDGAR/Form D; Apple App Store listing; public team profiles; johnbwick third-party TEE audit note summarised at hanshan.io/learn/maple-tee-audit (29 Dec 2026); USAspending.gov, Azure Retail Prices API, ICONIQ (Nov 2026) and Zylo (2026) for Appendix A pricing and control benchmarks.</li>
+<li><strong>Standards and frameworks (for orientation only):</strong> AICPA Trust Services Criteria (2017, rev. 2022); ISO/IEC 27001:2022 (search snippet only); NIST CSF 2.0 (CSWP 29); NIST SP 800-63B-4; W3C WebAuthn; NIST SP 800-61 Rev. 3; HHS HIPAA cloud computing guidance (FAQ 2076, search snippet only); HHS sample BAA provisions (search snippet only); HIPAA Security Rule 45 CFR Part 164 Subpart C; GDPR (EU) 2016/679 Art. 28, 32, 33; OASIS SAML 2.0; OpenID Connect Core 1.0; IETF RFC 7644 (SCIM 2.0); CSA Cloud Controls Matrix / CAIQ; CSA AI Controls Matrix (AICM) v1.1; OWASP Web Security Testing Guide; NIST AI RMF 1.0.</li>
+</ul>
+<h3 id="82-assumptions-and-validation-items">8.2 Assumptions and validation items</h3>
+<ul>
+<li><strong>Benchmarks are assumptions, not Maple commitments:</strong> effort, timelines, external costs and the 30/60/90 sequencing in §5 are public industry ranges or labelled estimates for a team of 6 public roles plus a fractional vCISO/counsel. They are not Maple dates, budgets or promises.</li>
+<li><strong>Maple validation still required</strong> (the open items behind <code>Needs internal confirmation</code> / <code>[validate with Maple]</code>): SOC 2 scope, auditor and timetable; pen-test and TEE/Nitro audit plan; enterprise pilot details; per-route ZDR truth and DPA/ZDR spec; identity and governance roadmap (MFA/passkeys, SSO/SCIM, RBAC, org controls, audit-log export); Tinfoil relationship terms, any BAA and flow-down; downstream BAAs (AWS/Tinfoil/others); production data regions incl. GPU regions; IAM/KMS policy and rotation; incident-response plan and breach SLA; subprocessor register; DSAR SLA and DPO/EU-UK representative; background checks, training and MDM/EDR; memory roadmap and stale legal text; whether Sigstore release verification becomes the default; current Delaware legal name and name-change filing.</li>
+<li><strong><code>[N]</code> / search-snippet items:</strong> whether Maple holds a Tinfoil BAA; HHS cloud guidance and HHS sample BAA provisions are known from search snippets only (pages blocked at review) — re-verify before quoting; some third-party compliance tier details.</li>
+<li><strong>Team at snapshot:</strong> six publicly known roles (CEO, CTO, Head of Growth, Software Engineer, Head of Design, Head of Customer Experience joining 4 Jan 2027); <code>maple.ai/about</code> still listed four on the snapshot date.</li>
+</ul>
+<h3 id="83-method">8.3 Method</h3>
+<p>Public sources only (website, docs, public repositories, third-party reporting, public records); snapshot 29 December 2026. Evidence labels: <code>[C]</code> confirmed · <code>[C*]</code> confirmed with correction/refinement · <code>[N]</code> not verified · <code>[X]</code> contradicted · <code>[inference]</code> analysis from public facts · <code>[assumption]</code> · <code>[validate with Maple]</code> needs confirmation with Maple. Where public sources conflict, the conflict is shown and not resolved on Maple's behalf. Method, cross-deliverable checks and full source notes are in <a href="/notes-and-sources/">Notes and Sources</a> and <a href="/about/#how-this-was-built">About</a>. <strong>Not legal or audit advice</strong> — counsel and the auditor confirm.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Snapshot: 29 December 2026. Public sources only; no internal Maple information.</span>
+      <span class="footer-links"><a href="/">Home</a> · <a href="/trust-pack/">Trust Pack</a> · <a href="/battlecards/">Battlecards</a> · <a href="/notes-and-sources/">Notes &amp; Sources</a> · <a href="/about/">About</a></span>
+    </div>
+  </footer>
+  
+</body>
+</html>

@@ -1,53 +1,569 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow, noarchive" />
-    <meta name="description" content="Unlisted public-source working brief on enterprise trust and commercial paths for private AI." />
-    <title>Working Brief — Private AI Trust &amp; Commercial Paths</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --bg: #f8f5ef;
-        --ink: #1d1c1a;
-        --muted: #625e57;
-        --accent: #b95c3a;
-        --line: #dfd8cc;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 2rem;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-        line-height: 1.5;
-      }
-      main { max-width: 40rem; width: 100%; }
-      .eyebrow {
-        margin: 0 0 1.25rem;
-        color: var(--accent);
-        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 0.8rem;
-        font-weight: 650;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-      h1 { margin: 0 0 1.25rem; font-size: clamp(2.25rem, 7vw, 4rem); line-height: 1.05; font-weight: 500; letter-spacing: -0.025em; }
-      p { margin: 0; color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
-      .rule { width: 3rem; height: 1px; margin: 1.75rem 0; background: var(--accent); }
-    </style>
-  </head>
-  <body>
-    <main>
-      <p class="eyebrow">Seed → Series A</p>
-      <h1>An independent public-source analysis of the path from seed to Series A.</h1>
-      <div class="rule" aria-hidden="true"></div>
-      <p>Full analysis coming soon.</p>
-    </main>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="description" content="Unlisted public-source working brief on enterprise trust and commercial paths for private AI." />
+  <meta name="theme-color" content="#f7f7f9" />
+  <title>Seed → Series A</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body class="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-flag">Unlisted, noindex working brief · happy to take offline anytime</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/" aria-label="Seed to Series A home">Seed <span aria-hidden="true">→</span> Series A</a>
+      <nav aria-label="Primary navigation"><a href="/" aria-current="page">Seed → Series A</a><a href="/trust-pack/">Trust Pack</a><a href="/battlecards/">Battlecards</a><a href="/notes-and-sources/">Notes &amp; Sources</a><a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main" class="page">
+    <h1 id="seed-series-a">Seed → Series A</h1>
+<p><a href="#quick-read">Quick read</a> · <a href="#1-maples-public-profile">In-depth</a> · <strong>Appendices:</strong> <a href="/trust-pack/">Enterprise Trust Pack</a> · <a href="/battlecards/">Competitor Battlecards</a> · <strong>More:</strong> <a href="/notes-and-sources/">Notes and Sources</a> · <a href="/about/">About</a></p>
+<p><strong>Unlisted, noindex working brief for Mark and Anthony</strong> <em>(not indexed; no sitemap or llms-full; happy to take offline anytime).</em> Maple's proof path and local Work agent are the assets I started from. The commercial question is whether a small set of paid design-partner workflows can add enterprise proof without diverting the team from Work/Team/API momentum.</p>
+<p>I have used Maple for nearly two years. At ZEUS I ran the governance, risk and vendor side of our first clean SOC 2 Type II audit, built our enterprise contracts with counsel and helped lead our consumer-to-institutional pivot. The most relevant help I can offer is taking non-engineering trust/controls and commercial contract work off your plate, plus Series A readiness support where useful.</p>
+<p><strong>Ask:</strong> 20 minutes to check one live bottleneck and a concrete first deliverable, or a quick written note on what this outside-in reading gets wrong.</p>
+<h2 id="quick-read">Quick read</h2>
+<ul>
+<li><strong>The 2026 bar:</strong> seed to Series A is typically around two years; US Series A rounds cluster around <strong>$14M to $17M</strong> at roughly <strong>$78M to $80M post-money</strong> and <strong>18% to 22% dilution</strong>. Revenue at raise is wide: <strong>$2.5M median total revenue</strong>, with a middle 50% of <strong>$1M to $6.5M</strong>. Growth and retention vary by cohort; AI gross margins run below traditional SaaS.</li>
+<li><strong>Maple today:</strong> <strong>$5.37M seed</strong> (Form D first sale 29 September 2026), product across Chat, Work, Teams and Proxy API, a public proof path and transparent pricing. There is no published ARR, paid-user mix, margin, SOC 2 report, DPA, MFA/passkeys, SSO/SCIM or org audit logs. The 60× usage growth and &gt;90% monthly retention figures are company-reported.</li>
+<li><strong>Financing implication:</strong> like most seed-stage companies, Maple's Series A will likely be priced by a new AI, enterprise or security lead; building those relationships early, and translating technical proof into institutional metrics, contracts and controls, widens the lead pool and terms. <code>[inference]</code></li>
+<li><strong>Best story to test:</strong> three priorities are worth weighing: <strong>Speed</strong>, <strong>ARR</strong> and <strong>Enterprise proof</strong>. Consumer is a volume/funnel component and API is distribution; efficient growth and generic balance are outcomes or constraints, not strategies.</li>
+<li><strong>Enterprise wedge:</strong> attestation, Maple Work, reproducible builds/Sigstore and pooled seats are strongest when translated into the controls buyers require. SOC 2 readiness is a quarter-scale process lift; the final target is a Type II report, which adds a 3–12 month observation window (roughly 3–6+ months here) on top, not a multi-year product build; controls and procurement are the longer constraints. Whether Maple's prospects will pay is unproven.</li>
+<li><strong>Critical landmark:</strong> paid design partners and actual contracts are the proof, especially if enterprise is going to be a meaningful part of the path.</li>
+</ul>
+<p>The full benchmarks, sources, assumptions and caveats are in <a href="/notes-and-sources/">Notes and Sources</a>.</p>
+<hr />
+<h2 id="1-maples-public-profile">1. Maple's public profile</h2>
+<ul>
+<li><strong>Financing:</strong> Form D for Maple Privacy Labs, Inc. (Delaware): <strong>$5,368,887 equity</strong>, first sale <strong>29 September 2026</strong>, six investors, filed 20 November 2026. Press reports ~$800k to $950k of prior funding, including a $150k OpenSats non-cash grant; additivity needs confirmation. <code>[validate with Maple]</code></li>
+<li><strong>Pricing:</strong> Free $0 (100 requests/day); Pro $20/mo ($20 usage); Max $100/mo ($200 usage); Max+ $200/mo ($400 usage); Team $30/user/mo (2 to 100 seats, $40/member pooled usage, one admin); API usage-based.</li>
+<li><strong>Product and proof:</strong> Chat, Work (MIT-licensed local desktop agent), Teams and Proxy API; Nix reproducible builds and Sigstore Rekor v2 transparency; public five-step proof/verify path. As publicly documented: "chats encrypted on-device; decrypted only inside attested enclaves — Maple's AWS Nitro enclave + the model's own attested enclave, verified by Maple's enclave; no training on chats."</li>
+<li><strong>Usage signals:</strong> 60× daily usage growth over three months (no base or unit) and &gt;90% monthly retention of paying customers (January 2026). Both are company-reported; the retention figure is monthly and is not annual NRR. <code>[validate with Maple]</code></li>
+<li><strong>Public gaps:</strong> no published SOC 2 report, BAA, DPA, subprocessor list, trust centre, MFA/passkeys, SSO/SCIM, organization audit logs, RBAC or Work local-store encryption found on public surfaces. The public ZDR wording conflicts across pages and is unresolved. Key-management/operator-trust scope and open security items are covered in the <a href="/trust-pack/">Enterprise Trust Pack</a>.</li>
+<li><strong>Team:</strong> the official About page lists four people; public announcements add a Head of Design (22 December) and a Head of Customer Experience (starting 4 January). No public enterprise sales, GRC or business-operations owner.</li>
+<li><strong>Public plan:</strong> TechCrunch reported on 24 November 2026 that Maple plans to raise a Series A in H1 2027 and enter the enterprise market with pilot work in "next year" (2027), not specifically H1 2027.</li>
+</ul>
+<h2 id="2-what-recent-seed-to-series-a-looks-like">2. What recent seed to Series A looks like</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Recent range / common ground</th>
+<th>What it means for Maple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time</td>
+<td>Latest explicit median ~1.9 years (Carta, Q4 2025); broad 18 to 24 months. Q3 2026 says timelines shortened but gives no exact public interval.</td>
+<td>Fast outcomes exist, but two years is the normal reference. Maple's Form D first sale is 29 Sep 2026.</td>
+</tr>
+<tr>
+<td>Round, valuation, dilution</td>
+<td>Series A ~<strong>$14.4M–$17.4M</strong> at ~<strong>$78M–$80M post</strong>, <strong>$60.3M pre</strong> (NVCA), <strong>18%–22%</strong> dilution</td>
+<td>These are market reference ranges, not a prescribed raise; round size and timing should follow runway and evidence.</td>
+</tr>
+<tr>
+<td>Revenue at raise</td>
+<td><strong>$2.5M median total revenue</strong>; middle 50% <strong>$1M–$6.5M</strong>. CRV's practitioner guidance is <strong>$2M–$5M ARR</strong> (separate measure).</td>
+<td>$1M can raise, $2.5M is median, $5M is upper-middle. These are ranges, not a single gate.</td>
+</tr>
+<tr>
+<td>Growth and retention</td>
+<td>Fundraising cohort median growth ~77%; broad operating SaaS much lower; AI-era cohorts higher. B2B NRR roughly 94%–105% depending cohort; GRR ~84%; self-serve lower.</td>
+<td>High growth alone is not enough; revenue quality, retention and margin matter. There is no universal 100% NRR floor.</td>
+</tr>
+<tr>
+<td>Gross margin</td>
+<td>Early SaaS software ~72%; AI-native products average ~45% in 2025 with ~52% projected for 2026; practitioner range 50%–60%</td>
+<td>Maple's confidential inference costs and Max/Max+ usage discounts make margin a real diligence question.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Investor base and the financing workstream.</strong> As with most $5M-range seed rounds, a $14M–$17M Series A is typically priced by a new institutional lead rather than led solely by seed insiders. Maple's existing backers (EPIC, Draper, Planetary, Epoch, two unnamed Form D investors, and earlier pre-seed backer Ten31 — details in <a href="/notes-and-sources/">Notes and Sources</a>) provide conviction and warm introductions, while the key financing task is bridging early to Tier-1 AI, enterprise and security Series A leads who will underwrite Maple on institutional revenue quality, retention, margin and enterprise controls rather than crypto-adjacent comparables. Controls, contracts and NRR therefore act as financing proof as well as commercial proof. <code>[inference]</code></p>
+<h2 id="3-what-story-or-proof-point-gives-maple-the-best-path">3. What story or proof point gives Maple the best path?</h2>
+<p>The useful question is not what every possible priority could be. It is <strong>what story or proof point gives Maple the best path to Series A</strong> given its public profile, investor base and sector. Three choices are worth testing:</p>
+<ul>
+<li><strong>Speed.</strong> Team + API-led growth, with consumer as a funnel. It is the fastest credible revenue path and fits the existing self-serve product. It faces API price pressure and margin risk; enterprise controls need to progress in parallel so the story does not stall.</li>
+<li><strong>ARR.</strong> Maximize near-term revenue across Team, API, consumer and enterprise. Fewer channels may be enough on paper, but most realistic routes are a hybrid; the risk is spreading a small team across too many motions.</li>
+<li><strong>Enterprise proof — an experiment, not the presumed winner.</strong> Paid design partners can show whether contracted revenue, retention and a defensible workflow justify the extra procurement/control load. If existing Work/Team/API cohorts already support an AI-native raise, keep trust work minimal and demand-led rather than building a broad enterprise motion. Paid design partners and contracts are the proof.</li>
+</ul>
+<p><strong>Why the other options are not separate priorities:</strong> consumer-only competes with consumer-scale private AI on CAC and churn (needing ~10,400 Pro users or ~2,100 Max users for $2.5M ARR); pure API faces attested-TEE price competition from Phala, NEAR and Inference.net. Efficient growth and generic "balance" are outcomes or constraints, not strategies. Consumer is a volume/funnel component, API is distribution, and one enterprise-oriented version to test is Team/API now with design partners and controls in parallel, if paid design-partner pull exists. <code>[inference]</code></p>
+<p><strong>Financing workstream:</strong> alongside whichever path leads, the financing task is bridging from the current seed syndicate to AI, enterprise and security Series A leads early, with controls, contracts and NRR as diligence proof. <code>[inference]</code></p>
+<h2 id="4-explore-the-paths">4. Explore the paths</h2>
+<p>The explorer starts with the story question above: <strong>Speed</strong>, <strong>ARR</strong> or <strong>Enterprise proof</strong>. The choice changes the recommended path, trade-offs and warnings; it never changes the arithmetic. Set the target window (H1 2027 / H2 2027 / H1 2028 / H2 2028), ARR target ($0.5M–$10M; presets $1M / $2.5M / $5M), revenue mix (Consumer / Team / API / Enterprise), readiness stage (Today / Trust foundation / Enterprise controls / Audited — SOC 2 Type II), and optionally enter <strong>current ARR</strong> to see YoY and required pace.</p>
+
+<section class="explorer" id="explorer" aria-labelledby="explorer-title">
+  <div class="explorer-head">
+    <p class="eyebrow">Scenario explorer</p>
+    <h3 id="explorer-title">What story are you testing?</h3>
+    <p class="small">Change the priority lens, target window, revenue mix and readiness stage. The priority changes the recommendation and warnings, never the arithmetic. Nothing is sent anywhere; no analytics.</p>
+  </div>
+  <div class="priority-grid" role="group" aria-label="Priority lens">
+    <button type="button" class="priority-card" data-priority="speed" aria-pressed="false">
+      <strong>Speed</strong><span>Team + API-led; fastest credible revenue path.</span>
+    </button>
+    <button type="button" class="priority-card" data-priority="arr" aria-pressed="false">
+      <strong>ARR</strong><span>Highest near-term revenue across channels; hybrid bridge.</span>
+    </button>
+    <button type="button" class="priority-card" data-priority="enterprise" aria-pressed="false">
+      <strong>Enterprise proof</strong><span>Paid design partners + controls; slower, stronger diligence story.</span>
+    </button>
+  </div>
+  <div class="explorer-grid">
+    <label class="field">Target window
+      <select id="target-window">
+        <option value="h1_2027">H1 2027 · 3–9 mo from first sale</option>
+        <option value="h2_2027" selected>H2 2027 · 9–15 mo from first sale</option>
+        <option value="h1_2028">H1 2028 · 15–21 mo from first sale</option>
+        <option value="h2_2028">H2 2028 · 21–27 mo from first sale</option>
+      </select>
+    </label>
+    <label class="field">ARR target <output id="arr-output">$2.5M</output>
+      <input id="arr-target" type="range" min="0.5" max="10" step="0.5" value="2.5" aria-label="ARR target in millions" />
+      <span class="small">$0.5M–$10M; presets $1M / $2.5M / $5M</span>
+    </label>
+    <label class="field">Readiness stage
+      <select id="readiness">
+        <option value="today">Today</option>
+        <option value="foundation">Trust foundation</option>
+        <option value="controls" selected>Enterprise controls</option>
+        <option value="audited">Audited — SOC 2 Type II (Type I optional interim)</option>
+      </select>
+    </label>
+    <label class="field">Current ARR (optional)
+      <input id="current-arr" type="number" min="0" step="1000" placeholder="e.g. 600000" inputmode="numeric" />
+      <span class="small">Only used to calculate implied YoY growth.</span>
+    </label>
+  </div>
+  <fieldset class="mix-grid">
+    <legend>Revenue mix (%) — normalized automatically</legend>
+    <label>Consumer <input id="mix-consumer" type="number" min="0" max="100" step="1" value="35" /></label>
+    <label>Team <input id="mix-team" type="number" min="0" max="100" step="1" value="25" /></label>
+    <label>API <input id="mix-api" type="number" min="0" max="100" step="1" value="15" /></label>
+    <label>Enterprise <input id="mix-enterprise" type="number" min="0" max="100" step="1" value="25" /></label>
+    <span id="mix-total" class="small" aria-live="polite"></span>
+  </fieldset>
+  <div id="explorer-output" class="explorer-output" aria-live="polite"></div>
+  <noscript><p class="small"><strong>JavaScript is off.</strong> The static preset tables below contain the same scenario examples and remain fully readable.</p></noscript>
+</section>
+
+
+<p><strong>Static examples at H2 2027.</strong> Public prices; <code>$50k</code> default enterprise ACV <code>[assumption]</code>; counts rounded up.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path (mix Consumer/Team/API/Enterprise)</th>
+<th>Priority lens</th>
+<th>Stage</th>
+<th>$1M ARR</th>
+<th>$2.5M ARR</th>
+<th>$5M ARR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A — Consumer-only</strong> (100/0/0/0)</td>
+<td>Reference only</td>
+<td>Today / Trust foundation</td>
+<td>≈4,167 Pro users</td>
+<td>≈10,417 Pro users</td>
+<td>≈20,834 Pro users</td>
+</tr>
+<tr>
+<td><strong>B — Team + API</strong> (25/45/30/0)</td>
+<td>Speed</td>
+<td>Today / Enterprise controls</td>
+<td>≈1,042 Pro-eq; ≈1,250 Team seats; $300k API</td>
+<td>≈2,605 Pro-eq; ≈3,125 Team seats; $750k API</td>
+<td>≈5,209 Pro-eq; ≈6,250 Team seats; $1.5M API</td>
+</tr>
+<tr>
+<td><strong>C — Enterprise partners</strong> (20/20/10/50)</td>
+<td>Enterprise proof</td>
+<td>Audited</td>
+<td>≈834 Pro-eq; ≈556 Team seats; $100k API; ≈10 contracts</td>
+<td>≈2,084 Pro-eq; ≈1,389 Team seats; $250k API; ≈25 contracts</td>
+<td>≈4,167 Pro-eq; ≈2,778 Team seats; $500k API; ≈50 contracts</td>
+</tr>
+<tr>
+<td><strong>D — Hybrid</strong> (35/25/15/25)</td>
+<td>ARR / bridge</td>
+<td>Enterprise controls → Audited</td>
+<td>≈1,459 Pro-eq; ≈695 Team seats; $150k API; ≈5 contracts</td>
+<td>≈3,646 Pro-eq; ≈1,737 Team seats; $375k API; ≈13 contracts</td>
+<td>≈7,292 Pro-eq; ≈3,473 Team seats; $750k API; ≈25 contracts</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Target windows from the 29 September 2026 first sale:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Months from first sale (left from 29 Dec)</th>
+<th>Required $2.5M ARR pace from $0 (scenario arithmetic over remaining months)</th>
+<th>What matters most <code>[inference]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H1 2027</strong></td>
+<td>3–9 (3–6 left)</td>
+<td>≈$417k–$833k/mo</td>
+<td>Enterprise revenue is tight because of controls and procurement, not the SOC 2 audit; depends on existing consumer/Team/API traction and no-client-data design partners.</td>
+</tr>
+<tr>
+<td><strong>H2 2027</strong></td>
+<td>9–15 (7–12 left)</td>
+<td>≈$208k–$357k/mo</td>
+<td>Plausible hybrid window: Trust foundation + Enterprise controls + SOC 2 progress while converting design partners.</td>
+</tr>
+<tr>
+<td><strong>H1 2028</strong></td>
+<td>15–21 (13–18 left)</td>
+<td>≈$139k–$192k/mo</td>
+<td>Closest to the ~1.9-year median: full SOC 2 Type II, referenceable enterprise contracts and NRR proof.</td>
+</tr>
+<tr>
+<td><strong>H2 2028</strong></td>
+<td>21–27 (19–24 left)</td>
+<td>≈$104k–$132k/mo</td>
+<td>Post-median option: repeatable enterprise motion, renewals and NRR; extra time is optionality, not a requirement.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gross-ARR scenario note:</strong> these are arithmetic scenarios, not gross-profit-equivalent or fundability-equivalent paths. No channel mix should be preferred until actual utilization, supplier COGS, retention and acquisition effort are known.</p>
+<p><strong>Channel economics: effort vs payoff at $2.5M ARR</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>What $2.5M ARR takes</th>
+<th>Effort and constraint</th>
+<th>Series A payoff</th>
+<th>Main risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Consumer</strong></td>
+<td>≈10,417 Pro users; ≈5,209 at $40/mo blended <code>[assumption]</code>; ≈2,084 Max</td>
+<td>High volume, churn and acquisition spend; consumer brand</td>
+<td>Volume and top-of-funnel; weaker unless scale is exceptional</td>
+<td>Consumer AI competition and price; low revenue per user</td>
+</tr>
+<tr>
+<td><strong>Team seats</strong></td>
+<td>≈6,945 seats; ≈278 teams of 25; ≈70 organizations at the 100-seat cap</td>
+<td>Self-serve, but many organizations; $36k/yr cap per org</td>
+<td>Recurring team revenue, Work/Team stickiness</td>
+<td>Volume of small organizations; cap limits expansion</td>
+</tr>
+<tr>
+<td><strong>API</strong></td>
+<td>Usage-based; $2.5M takes ≈209 accounts at $1k/mo or ≈42 at $5k/mo (a $750k / 30% slice takes ≈63 or ≈13) <code>[assumption]</code></td>
+<td>Developer distribution; low-friction but price-pressured</td>
+<td>Usage/ecosystem signal; distribution</td>
+<td>Commoditized token pricing (Phala/NEAR/Inference.net); margin</td>
+</tr>
+<tr>
+<td><strong>Enterprise</strong></td>
+<td>≈50 contracts at $50k, 25 at $100k, or 10 at $250k <code>[assumption]</code></td>
+<td>Slowest: controls, SOC 2, procurement, legal, sales; design partners can start earlier</td>
+<td>Strongest proof: contracted revenue, NRR, logo quality, diligence</td>
+<td>Willingness to pay a premium is unproven; quarter or two slower than PLG</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What the arithmetic does, and does not, show.</strong> It quantifies user/account volume and organizational load; it does not rank the paths. Ranking them requires current cohort retention, CAC, route-level gross profit, engineering capacity and buyer pull. Team + paid design partners is one hypothesis to test, not a conclusion from dividing ARR by price.</p>
+<p><strong>Capability and runway check (light).</strong> This is why headcount and roles matter, without turning the page into an operating plan:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Capabilities likely needed</th>
+<th>Capital and runway implication <code>[inference]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consumer</td>
+<td>Growth/performance marketing, consumer support, cost routing</td>
+<td>Seed $5.37M + revenue; spend depends on CAC and churn <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>Team + API</td>
+<td>Developer/API experience, self-serve growth, support/SE, cost instrumentation</td>
+<td>Lower fixed sales lift; margin depends on inference and usage mix <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>Trust/controls owner (SOC 2 is quarter-scale), enterprise sales/SE, counsel, customer success</td>
+<td>Longer cash cycle; paid design partners de-risk; procurement median ~4 months for $100k+ <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>Team/API capabilities plus enterprise trust and sales; shared ops</td>
+<td>Broadest execution load; likely needs outside help; runway and burn <code>[validate with Maple]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The seed is $5.37M and revenue extends runway, but current burn, headcount and runway are not public. That is a meeting question, not a modelled assumption.</p>
+<p><strong>Capital-efficiency metrics still unavailable publicly:</strong> net burn and remaining runway at the planned raise; burn multiple (net burn ÷ net new ARR, interpreted carefully near zero net-new ARR); gross-profit-adjusted net-new ARR; and Magic Number under an explicitly stated convention (annualized net-new ARR in the quarter ÷ prior-quarter S&amp;M). These require internal denominators and consistent period definitions; no target values are inferred here.</p>
+<p><strong>What this outside-in analysis cannot establish</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>IC question</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What exact workflow and buyer create pull?</td>
+<td>Paid design partners, permitted-model fit, incumbent alternative, buyer references and expansion behavior</td>
+</tr>
+<tr>
+<td>What is the quality of current growth?</td>
+<td>ARR by channel, gross-profit-adjusted ARR, logo/NDR cohorts, usage retention, CAC/payback where meaningful</td>
+</tr>
+<tr>
+<td>What happens to margins under Work and pooling?</td>
+<td>Route-level supplier COGS and contribution margin at median/heavy utilization, support cost and spend-cap exposure</td>
+</tr>
+<tr>
+<td>Can the company finance and execute the plan?</td>
+<td>Net burn, runway, burn multiple, S&amp;M efficiency, engineering and implementation capacity</td>
+</tr>
+<tr>
+<td>What is independently defensible?</td>
+<td>Supplier contractual/routing exposure, model-policy fit, control-plane/workflow ownership and verified customer switching rationale</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Warnings the explorer shows (not hard blocks):</strong> enterprise share above 0% before Audited lists what is missing; consumer-only at $1M ARR needs ~4,200 Pro users; Team has a $36k/yr per-org cap; API rates face attested-TEE competition; Max/Max+ embed a 50% list discount at full utilization <code>[inference]</code>; PRC-origin model policy is a buyer question. No default valuation multiple is shown; any multiple or dilution from entered post-money and round size is implied scenario arithmetic, not a market median. If current ARR is blank, implied YoY growth is suppressed.</p>
+<h2 id="5-team-seats-vs-enterprise">5. Team seats vs enterprise</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Team (exists today)</th>
+<th>Enterprise (not a published package today)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buyer</td>
+<td>Team lead, engineering/security manager, founder with a card <code>[inference]</code></td>
+<td>CIO/CTO, CISO/security, legal and procurement <code>[inference]</code></td>
+</tr>
+<tr>
+<td>Price / ACV</td>
+<td>$30/user/mo; 2–100 seats; <strong>$36k/yr cap per org</strong></td>
+<td>Annual contracts; <strong>$25k / $50k / $100k / $250k+</strong> bands; <strong>$50k departmental/initial land default</strong> <code>[assumption]</code>; not a Maple quote</td>
+</tr>
+<tr>
+<td>Identity and governance</td>
+<td>One admin; no SSO/SCIM, MFA/passkeys, RBAC or org audit logs found publicly</td>
+<td>SSO/SAML/OIDC, SCIM, MFA/passkeys, multi-admin RBAC, audit-log export/SIEM, model allowlist</td>
+</tr>
+<tr>
+<td>Trust paperwork</td>
+<td>Privacy Notice and consumer Terms; no DPA, subprocessor list or SLA published</td>
+<td>DPA/SCCs, subprocessor list, incident/breach SLA, trust centre, security questionnaire answers</td>
+</tr>
+<tr>
+<td>Local data</td>
+<td>Work uses local SQLite/attachments; no SQLCipher encryption claim found</td>
+<td>Encrypted local store, device/fleet deployment, admin policy controls <code>[inference]</code></td>
+</tr>
+<tr>
+<td>Independent assurance</td>
+<td>"Not yet. Maple is working toward a SOC 2 audit."</td>
+<td>SOC 2 Type II (Type I optional interim); independent pentest/enclave review; BAA later</td>
+</tr>
+<tr>
+<td>Sales motion</td>
+<td>Self-serve, minutes to days</td>
+<td>Pilot/POC → security/legal review → annual/PO contract; ICONIQ: median 4 months for $100k+, ~70% start with a POC, 65% cap initial term at ≤1 year</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What enterprise AI buyers pay for.</strong> Actual 2025–2026 public contracts and spend panels confirm that all four bands are populated, but spend is bimodal: SMB/mid-market card spend clusters below $25k, while formal enterprise and public-sector production contracts cluster at $100k–$250k and $250k+. Use <code>$50k</code> only as an illustrative departmental/paid-pilot sensitivity, not a conservative expected ACV. Many of the strongest dollar anchors are public-sector/regulated awards with security, model-origin and procurement conditions Maple does not meet; commercial design partners must establish Maple-specific Year-1 cash, ACV and renewal value. Full list-versus-negotiated evidence is in <a href="/battlecards/">Competitor Battlecards</a> and <a href="/notes-and-sources/">Notes and Sources</a>.</p>
+<ul>
+<li><strong>~$25k/yr:</strong> small-team or pilot order, starter token pack, or ~50–100 seats at negotiated rates. Baseline controls (SSO/SCIM, audit logs, DPA) can already appear here in horizontal enterprise products.</li>
+<li><strong>~$50k/yr (default departmental land):</strong> standardized security/workspace pack, small-agency deployment, or capped annual usage/100–200 seats. Often a Year-1 land with expansion options.</li>
+<li><strong>~$100k/yr (core mid-market / agency production):</strong> 250–700 seats all-in with pooled tokens or a metered cap; negotiated effective seat rates around $27–$29/seat/month; often a Year-1 commit under a much larger multi-year ceiling.</li>
+<li><strong>~$250k+/yr (enterprise-wide / platform):</strong> agency-wide or multi-thousand-seat deployments, dedicated compliance/residency, platform plus embedded services, or AI security/platform suites. Uncommon for an unaudited seed-stage vendor. <code>[inference]</code></li>
+</ul>
+<p><strong>Packaging reality:</strong> buyers aggressively cap Year-1 commitments while reserving multi-year ceilings (examples range from 2× to 63× Year-1 commitments); 65% cap initial term at ≤1 year and 64% want spend caps. Unbounded consumption is a budget risk: 78% of IT leaders report unexpected AI/consumption charges and 61% have cut projects due to unplanned SaaS cost increases; blended token prices also fell to about $0.40/1M in late 2026. The implication for Maple is to consider <strong>capped annual packs or hybrid seats + pooled usage with hard spend caps</strong> rather than open-ended token billing. Capped packs solve buyer bill shock, not Maple's margin while bundled credits carry 25%–50% list discounts; a high-margin software/governance seat fee decoupled from metered token pass-through is the structural lever to test. <code>[inference]</code> Multi-vendor buying is normal at the top end: agencies often fund two model vendors plus a security overlay, which supports a verifiably private second-lane offer once controls are in place. <code>[inference]</code></p>
+<p>Public list anchors: Claude Enterprise $20/seat/month plus API usage (20-seat minimum self-serve); M365 Copilot $30/user/month paid yearly plus usage, apps extra; Microsoft Security Copilot $4 per provisioned SCU-hour and $6 per overage SCU-hour; Azure OpenAI and AWS Bedrock are consumption/provisioned models. Negotiated large-deployment seats commonly clear at $17–$29/seat/month, and GSA OneGov moved Anthropic (40% off tokens, no minimum) and OpenAI ($0 seat fee + 50% off tokens; secondary reporting) to consumption.</p>
+<p><strong>Is enterprise demand real?</strong> Broad enterprise AI demand is real: large-company surveys show most firms using AI, budgets rising, and procurement moving faster (median four months for $100k+). The open question is narrower: <strong>whether Maple's prospects will pay a particular ACV or a premium for proof over compliant incumbents is unproven.</strong> Paid design partners and actual contracts are the proof, especially if enterprise is going to be a significant part of the path. <code>[validate with Maple]</code></p>
+<h2 id="6-what-maple-is-best-at-today-and-what-it-could-compete-for-after-audited">6. What Maple is best at today, and what it could compete for after Audited</h2>
+<p><strong>Today:</strong> verifiable confidential inference with a public proof/verify path (Nitro enclave + model enclave, Sigstore Rekor v2), local MIT-licensed Maple Work, Team seats/apps, open-weight and uncensored model access, transparent pricing. Honest limits: no public SOC 2/BAA/DPA/MFA/passkeys/SSO/SCIM/org audit logs; local SQLite; unresolved ZDR wording; PRC-origin models; key-management/operator-trust limits are detailed in the <a href="/trust-pack/">Enterprise Trust Pack</a>.</p>
+<p><strong>After enterprise controls + SOC 2 (Audited):</strong> the same product can enter enterprise budgets as a verifiably private second lane, with SSO/SCIM, audit export, model allowlist, DPA/SLA and repeatable Team/enterprise packaging. The proof wedge is strongest when translated into the controls buyers require; without those controls it remains a technical differentiator rather than an enterprise purchase. It still needs proof on buyer willingness to pay, sector policy (PRC models), BAA/residency and gross margin. See <a href="/battlecards/">Competitor Battlecards</a>.</p>
+<p><strong>The harder commercial question:</strong> controls are a gate, not a demand engine. The highest-leverage Series A question is which workflow creates pull where incumbents cannot serve it: likely Maple Work as a verifiable local agent with org governance, or a privacy-sensitive team where cryptographic proof matters more than frontier lab access. That is an open question to test with paid design partners, not an assumption to build on. <code>[inference]</code></p>
+<p><strong>Wedge hypothesis to falsify:</strong> the first buyer is unlikely to be generic enterprise chat. Test security/engineering and crypto/fintech teams whose sensitive workflow merits a local agent, model choice and independently verifiable privacy; these are segment hypotheses, not claimed customer demand. A pilot validates the thesis only if permitted models are good enough, the workflow is not already satisfied by policy-ZDR incumbents, proof affects the purchase, and paid usage expands. If those conditions fail, do not trade Work/Team/API momentum for a broad controls build. <code>[inference]</code></p>
+<p>Azure's 0% Confidential H100 list premium rules out an assumed hardware surcharge; it does not price Maple's workflow, workspace or governance value. That value must be established by paid usage, not inferred from enclave cost or buyer concern. <code>[inference]</code></p>
+<h2 id="7-landmarks-and-risks">7. Landmarks and risks</h2>
+<p><em>Landmarks are scenario planning aids drawn from public benchmarks and the readiness labels, not commitments and not a statement of Maple's plan <code>[inference]</code>.</em></p>
+<p><strong>SOC 2 timing assumption:</strong> SOC 2 readiness is a process and evidence lift (roughly a quarter or two); the final target is a Type II report, with a 3–12 month observation window (roughly 3–6+ months here) after. Type I is optional as an interim milestone, not the goal; this is not a multi-quarter product build <code>[assumption]</code> <code>[validate with Maple]</code>. The longer enterprise constraints are buyer-required controls, procurement and referenceable contracts, not the audit alone.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>H1 2027 (3–9 mo)</th>
+<th>H2 2027 (9–15 mo)</th>
+<th>H1 2028 (15–21 mo)</th>
+<th>H2 2028 (21–27 mo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trust and compliance</td>
+<td>Trust foundation live (unified ZDR position, DPA/SCCs, subprocessors, trust centre, security.txt); SOC 2 readiness/audit in progress (Type I optional; Type II target)</td>
+<td>SOC 2 Type II observation underway (Type I optional interim); pentest/TEE review summary</td>
+<td>SOC 2 Type II report; BAA/residency only if sector requires</td>
+<td>Type II complete; repeatable controls evidence; BAA/residency only if sector requires</td>
+</tr>
+<tr>
+<td>Product and controls</td>
+<td>Close security backlog; ship MFA/passkeys, Work local-store encryption; fail-closed option</td>
+<td>SSO/SCIM, RBAC, org audit-log export, admin model allowlist; lift Team 100-seat cap</td>
+<td>Fleet/MDM deployment, SIEM streaming, dedicated enclave options, frontier-parity US-origin open-weight options (beyond Llama 3.3 70B / GPT-OSS)</td>
+<td>Agent/enterprise deployment depth; repeatable onboarding; optional sector controls</td>
+</tr>
+<tr>
+<td>Commercial proof</td>
+<td>Baseline behind 60× claim; current cohort retention; 3–5 no-client-data design partners/LOIs</td>
+<td>Scenario ARR only where supported by existing Team/API/consumer traction; 3–6 paid design partners with observed sales-cycle length, pilot-to-paid conversion and implementation effort; at least two referenceable accounts before scaling contract targets; route-level gross-margin visibility</td>
+<td>Conditional scenario threshold, not a forecast: $3M–$5M+ ARR, referenceable renewals and repeatable sales motion only if the design-partner evidence supports it</td>
+<td>Conditional scenario threshold: $4M–$6M+ ARR option, renewals and repeatable enterprise motion only if the earlier evidence supports it</td>
+</tr>
+<tr>
+<td>Financing</td>
+<td>H1 2027 public plan; depends on current ARR <code>[validate with Maple]</code></td>
+<td>H2 2027 hybrid window</td>
+<td>H1 2028 closest to ~1.9-year median</td>
+<td>H2 2028 post-median option; extends runway or raises from strength</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Risk matrix</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood / impact <code>[inference]</code></th>
+<th>Why it matters</th>
+<th>What to watch / mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attested-TEE + uncensored commoditization</td>
+<td>High / High</td>
+<td>Phala and NEAR list uncensored Kimi K3.1 Pro ($2/$10 vs Maple's $4/$20 stock Kimi) and uncensored DeepSeek V4.1 Flash ($0.30/$1.20 vs Maple's $0.30/$1.60) in attested TEEs; Phala publishes SOC 2 Type I + HIPAA</td>
+<td>Compete on workspace + Maple Work + Nix/Sigstore transparency + Team seats, not token arbitrage; review API pricing <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>Open-weight and PRC-model ceiling</td>
+<td>High / Medium-High</td>
+<td>Open-source is ~19% of usage but ~4% of enterprise spend (Menlo estimate); DeepSeek/Moonshot adoption is low in enterprise samples; PRC-origin model policy is a buyer blocker</td>
+<td>Admin model allowlist; frontier-parity US-origin open-weight additions (beyond Llama 3.3 70B / GPT-OSS); sector policy answer</td>
+</tr>
+<tr>
+<td>Gross-margin squeeze</td>
+<td>Medium-High / High</td>
+<td>Agentic Work can increase utilization and pooled Team credits reduce individual breakage. The 25% Team and 50% Max/Max+ list-credit discounts are pricing mechanics, not margin estimates. AI product margins average 45–52% vs 72% early SaaS</td>
+<td>Measure contribution margin after inference and support at median and heavy-user utilization, by route and cohort; gross-profit-adjusted ARR matters more than headline ARR <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>Tinfoil supplier–competitor dependence</td>
+<td>Unknown / High</td>
+<td>Direct TEE attestation plus stronger published assurance and coding tiers make supplier concentration commercially and technically material; actual exposure is not public</td>
+<td>Validate routing share, unit costs, exclusivity, SLA/continuity, BAA flow-down and portability before treating the enterprise plan as under Maple's control; identify the customer-owned workflow/control-plane value independent of any one supplier <code>[validate with Maple]</code></td>
+</tr>
+<tr>
+<td>H1 2027 enterprise proof timing</td>
+<td>High / Medium</td>
+<td>Public controls are still Today as of 29 Dec 2026; procurement median 4 months for $100k+; SOC 2 readiness is quarter-scale; the Type II observation window adds 3–12 months and is the target <code>[assumption]</code></td>
+<td>Validate current ARR; treat H1 enterprise ARR as limited; design partners can start earlier</td>
+</tr>
+<tr>
+<td>Engineering bandwidth / split focus</td>
+<td>Medium-High / High</td>
+<td>Small public team; consumer UX, security backlog, IAM, SOC 2 and enterprise sales compete for the same time <code>[inference]</code></td>
+<td>Sequence controls by deal needs; use outside counsel/auditor; do not oversell roadmaps</td>
+</tr>
+<tr>
+<td>Enterprise willingness to pay a proof premium</td>
+<td>Unknown / High</td>
+<td>Demand is real; no public proof Maple's prospects pay more for attestation over compliant incumbents <code>[validate with Maple]</code></td>
+<td>Paid design partners, pricing tests, buyer interviews</td>
+</tr>
+<tr>
+<td>Consumption volatility / token deflation</td>
+<td>High / Medium-High</td>
+<td>78% of IT leaders report unexpected AI/consumption charges; 61% cut projects; blended token prices fell to ~$0.40/1M in late 2026</td>
+<td>Capped annual packs, hybrid seats + pooled usage, spend caps; avoid open-ended token billing <code>[inference]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What would change this picture:</strong> if current ARR is already above the scenario path; if a buyer pays a premium for attestation; if an accredited/audited enclave review or SOC 2 lands earlier; if supplier terms or pricing change; if a frontier-parity US-origin model reduces the PRC policy ceiling.</p>
+<h2 id="8-meeting-questions-and-where-i-could-help">8. Meeting questions and where I could help</h2>
+<p><strong>Three broad questions</strong></p>
+<ol>
+<li>Which story feels most true for Maple's next 12 months: speed, ARR, or enterprise proof — and which target window is live?</li>
+<li>What is the real bottleneck: trust and controls, enterprise demand, product capacity, or business operations and financing?</li>
+<li>What does the Series A look like: target window, runway, and what evidence matters most to the AI, enterprise or security leads you want around the table?</li>
+</ol>
+<p><strong>Two specific questions</strong></p>
+<ol>
+<li>What are current ARR, paid-user mix and retention cohorts, and what defines the 60× usage claim?</li>
+<li>What are the SOC 2/controls status, the first paid design partner's requirements, and the expected enterprise price/ACV?</li>
+</ol>
+<p><strong>Where I could plug in (depending on which path is real)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>If this is the bottleneck</th>
+<th>What I could take on</th>
+<th>Relevant evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trust foundation and controls</td>
+<td>Run the non-technical control programme, policies/runbooks, vendor risk, questionnaires and evidence discipline with engineering</td>
+<td>Ran governance, risk and vendor side of ZEUS's first SOC 2 Type II audit; unqualified opinion, no exceptions</td>
+</tr>
+<tr>
+<td>Enterprise design partners and commercial paper</td>
+<td>Shape paid design-partner offers, contracts and deal desk; design-partner process and founder-supported conversion</td>
+<td>Built ZEUS Route contract package with outside counsel; negotiated a listed counterparty's redline and redlined a swap provider's enterprise set; built institutional pipeline from zero to six institutions at second-meeting depth+</td>
+</tr>
+<tr>
+<td>Business operations and Series A readiness</td>
+<td>Support the CEO with the KPI model, data room, diligence evidence pack, board-prep materials and operating cadence</td>
+<td>CSO at ZEUS; strategy, research and ROIC framework</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-if-useful">9. If useful</h2>
+<p>If this is useful, I would value 20 minutes to compare it with your actual numbers and see where I could help, or written feedback if easier. <a href="mailto:freecritter@proton.me">freecritter@proton.me</a> · <a href="https://www.linkedin.com/in/freecritter/">LinkedIn</a> · <a href="https://github.com/freecritter">GitHub</a></p>
+<hr />
+<p>Snapshot: 29 December 2026. Public sources only; no internal Maple information.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Snapshot: 29 December 2026. Public sources only; no internal Maple information.</span>
+      <span class="footer-links"><a href="/">Home</a> · <a href="/trust-pack/">Trust Pack</a> · <a href="/battlecards/">Battlecards</a> · <a href="/notes-and-sources/">Notes &amp; Sources</a> · <a href="/about/">About</a></span>
+    </div>
+  </footer>
+  <script src="/assets/explorer.js" defer></script>
+</body>
 </html>

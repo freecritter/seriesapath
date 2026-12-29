@@ -1,12 +1,12 @@
 # Enterprise Trust — public site
 
-*Public repo root (`enterprise-trust`) for GitHub Pages. Self-contained; no internal process/research/notes.*
+*Public repo root (`seriesapath`) for GitHub Pages. Self-contained; no internal process/research/notes.*
 
 - **Title:** Seed → Series A
 - **Tagline:** Outside-in paths from seed to Series A
 - **Byline:** Chris Ritter
 - **Domain:** `seriesapath.xyz` (`CNAME`; purchased 29 Dec 2026; DNS pending)
-- **Repo:** `enterprise-trust`
+- **Repo:** `seriesapath`
 - **Stack:** Astro static site + vanilla CSS; GitHub Actions → GitHub Pages; no analytics.
 - **Pages (5):** Seed → Series A (home), Trust Pack, Battlecards, Notes and Sources, About.
 - **Agent layer:** `/llms.txt`, `/llms-full.txt`, `/raw/...md`, `sitemap.xml`, `robots.txt`.

@@ -2,13 +2,13 @@
 
 *Public repo root (`enterprise-trust`) for GitHub Pages. Self-contained; no internal process/research/notes.*
 
-- **Title:** Seed → Series A (working title)
+- **Title:** Seed → Series A
 - **Tagline:** Outside-in paths from seed to Series A
 - **Byline:** Chris Ritter
-- **Domain:** `seed2seriesa.xyz` (`CNAME`; registration/DNS pending)
+- **Domain:** `seriesapath.xyz` (`CNAME`; purchased 29 Dec 2026; DNS pending)
 - **Repo:** `enterprise-trust`
 - **Stack:** Astro static site + vanilla CSS; GitHub Actions → GitHub Pages; no analytics.
-- **Pages (5):** Home, Seed → Series A, Trust Pack, Battlecards, About.
+- **Pages (5):** Seed → Series A (home), Trust Pack, Battlecards, Notes and Sources, About.
 - **Agent layer:** `/llms.txt`, `/llms-full.txt`, `/raw/...md`, `sitemap.xml`, `robots.txt`.
 - **Favicon/mark:** simple text mark, no Maple logo.
 - **Style:** Maple public brand palette (`maple.ai/brand`), no Maple logo/wordmark; neutral enterprise layout.
